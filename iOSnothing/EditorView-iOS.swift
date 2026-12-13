@@ -194,7 +194,7 @@ private struct NoteTextView: UIViewRepresentable {
         let hide = UIBarButtonItem(image: UIImage(systemName: "keyboard.chevron.compact.down"), primaryAction: UIAction { [weak textView] _ in
             textView?.resignFirstResponder()
         })
-        hide.accessibilityLabel = "Hide keyboard"
+        hide.accessibilityLabel = String(localized: "Hide keyboard")
         bar.items = [UIBarButtonItem(systemItem: .flexibleSpace), hide]
         bar.tintColor = UIColor(palette.caret)
         textView.inputAccessoryView = bar

@@ -30,10 +30,10 @@ enum AppTheme: String, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .dark: "Dark"
-        case .darkSepia: "Dark Sepia"
-        case .midnight: "Midnight"
-        case .light: "Light"
+        case .dark: String(localized: "Dark", comment: "Theme name")
+        case .darkSepia: String(localized: "Dark Sepia", comment: "Theme name")
+        case .midnight: String(localized: "Midnight", comment: "Theme name")
+        case .light: String(localized: "Light", comment: "Theme name")
         }
     }
 

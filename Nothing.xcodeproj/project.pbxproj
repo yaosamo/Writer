@@ -76,6 +76,8 @@
 		5DF694A427686A2900782FE1 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF694A327686A2900782FE1 /* EditorView.swift */; };
 		5DF90E9E279D0F11002B0828 /* NotesList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DC043CA2774F1A10093A613 /* NotesList.swift */; };
 		5DF90EA0279D0F17002B0828 /* NotesList-iOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF90E9F279D0F17002B0828 /* NotesList-iOS.swift */; };
+		5DB1E0103A00000000000002 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5DB1E0103A00000000000001 /* Localizable.xcstrings */; };
+		5DB1E0103A00000000000003 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5DB1E0103A00000000000001 /* Localizable.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -155,6 +157,7 @@
 		5DF694A127685C0400782FE1 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		5DF694A327686A2900782FE1 /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; usesTabs = 1; };
 		5DF90E9F279D0F17002B0828 /* NotesList-iOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotesList-iOS.swift"; sourceTree = "<group>"; };
+		5DB1E0103A00000000000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -275,6 +278,7 @@
 		5DA29A2B2766475D006AE014 /* Notes */ = {
 			isa = PBXGroup;
 			children = (
+				5DB1E0103A00000000000001 /* Localizable.xcstrings */,
 				5DA29A2C2766475D006AE014 /* NotesApp.swift */,
 				5DA29A2E2766475D006AE014 /* ContentView.swift */,
 				5DC043CA2774F1A10093A613 /* NotesList.swift */,
@@ -424,6 +428,20 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				ja,
+				ru,
+				pl,
+				es,
+				it,
+				fr,
+				uk,
+				vi,
+				de,
+				da,
+				sv,
+				nb,
+				hi,
 			);
 			mainGroup = 5DA29A202766475D006AE014;
 			productRefGroup = 5DA29A2A2766475D006AE014 /* Products */;
@@ -449,6 +467,7 @@
 				5DB1E0102A00000000000502 /* Pro-themes.mp4 in Resources */,
 				5DB1E0102A00000000000402 /* Pro-folders.mp4 in Resources */,
 				5DB1E0102D00000000000003 /* PrivacyInfo.xcprivacy in Resources */,
+				5DB1E0103A00000000000002 /* Localizable.xcstrings in Resources */,
 				5DB1E0102C00000000000008 /* Pro-next.mp4 in Resources */,
 				5DB1E0102C00000000000007 /* Pro-sync.mp4 in Resources */,
 				5DB1E0102C00000000000006 /* Pro-lists.mp4 in Resources */,
@@ -480,6 +499,7 @@
 				5DB1E0102A00000000000202 /* Pro-themes.mp4 in Resources */,
 				5DB1E0102A00000000000102 /* Pro-folders.mp4 in Resources */,
 				5DB1E0102D00000000000002 /* PrivacyInfo.xcprivacy in Resources */,
+				5DB1E0103A00000000000003 /* Localizable.xcstrings in Resources */,
 				5DB1E0102C00000000000004 /* Pro-next.mp4 in Resources */,
 				5DB1E0102C00000000000003 /* Pro-sync.mp4 in Resources */,
 				5DB1E0102C00000000000002 /* Pro-lists.mp4 in Resources */,

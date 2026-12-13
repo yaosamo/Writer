@@ -25,12 +25,12 @@ struct NewItemMenu: View {
 
     var body: some View {
         #if os(macOS)
-        AppMenuButton(systemName: "plus", iconsize: iconsize, label: "New", help: "New note or folder") {
+        AppMenuButton(systemName: "plus", iconsize: iconsize, label: String(localized: "New"), help: String(localized: "New note or folder")) {
             [
-                AppMenuItem("New Note", image: "square.and.pencil") {
+                AppMenuItem(String(localized: "New Note"), image: "square.and.pencil") {
                     NotificationCenter.default.post(name: .newNoteRequested, object: nil)
                 },
-                AppMenuItem(store.isPro ? "New Folder" : "New Folder · Pro",
+                AppMenuItem(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro"),
                             image: store.isPro ? "folder.badge.plus" : "lock") {
                     NotificationCenter.default.post(name: .newFolderRequested, object: nil)
                 },
@@ -46,7 +46,7 @@ struct NewItemMenu: View {
             Button {
                 NotificationCenter.default.post(name: .newFolderRequested, object: nil)
             } label: {
-                Label(store.isPro ? "New Folder" : "New Folder · Pro",
+                Label(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro"),
                       systemImage: store.isPro ? "folder.badge.plus" : "lock")
             }
         } label: {

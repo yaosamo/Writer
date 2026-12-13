@@ -70,9 +70,9 @@ final class Store {
                 await transaction.finish()
                 await refreshEntitlement()
             case .success(.unverified):
-                message = "The App Store couldn't verify this purchase"
+                message = String(localized: "The App Store couldn't verify this purchase")
             case .pending:
-                message = "Purchase is waiting for approval"
+                message = String(localized: "Purchase is waiting for approval")
             case .userCancelled:
                 break
             @unknown default:
@@ -92,7 +92,7 @@ final class Store {
         }
         await refreshEntitlement()
         if !isPro && message == nil {
-            message = "No previous purchase found"
+            message = String(localized: "No previous purchase found")
         }
     }
 

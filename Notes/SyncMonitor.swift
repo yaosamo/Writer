@@ -50,13 +50,13 @@ final class SyncMonitor {
     private static func message(for error: Error) -> String {
         switch (error as? CKError)?.code {
         case .notAuthenticated:
-            return "iCloud is off. Notes stay on this device"
+            return String(localized: "iCloud is off. Notes stay on this device")
         case .quotaExceeded:
-            return "iCloud storage is full"
+            return String(localized: "iCloud storage is full")
         case .networkUnavailable, .networkFailure:
-            return "Offline. Will sync when connected"
+            return String(localized: "Offline. Will sync when connected")
         default:
-            return "iCloud sync paused"
+            return String(localized: "iCloud sync paused")
         }
     }
 }

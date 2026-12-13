@@ -34,9 +34,9 @@ struct EmptyStateView: View {
 
     private var hint: String {
         #if os(macOS)
-        "Press + or ⌘N to start writing"
+        String(localized: "Press + or ⌘N to start writing")
         #else
-        "Tap + to start writing"
+        String(localized: "Tap + to start writing")
         #endif
     }
 }

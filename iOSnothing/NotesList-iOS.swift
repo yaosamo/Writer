@@ -97,7 +97,7 @@ struct NotesList: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .topTrailing) {
-                CircleIconButton(systemName: "sidebar.right", label: "Show or hide notes", iconsize: 16) {
+                CircleIconButton(systemName: "sidebar.right", label: String(localized: "Show or hide notes"), iconsize: 16) {
                     withAnimation(.smooth(duration: 0.3)) { listVisible.toggle() }
                 }
                 .padding(.trailing, 16)
@@ -235,7 +235,7 @@ struct NotesList: View {
         .contextMenu {
             Menu("Move to") {
                 // Creates a folder, moves the note into it, then the folder name is edited inline
-                Button(store.isPro ? "New Folder" : "New Folder · Pro") {
+                Button(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro")) {
                     if store.requirePro() {
                         withAnimation {
                             let folder = Folder.create(in: viewContext)

@@ -8,7 +8,7 @@
 import CoreData
 import os
 
-let emptyNotePlaceholder = "Free your mind"
+let emptyNotePlaceholder = String(localized: "Free your mind", comment: "Placeholder in an empty note")
 
 extension Logger {
     static let persistence = Logger(subsystem: "com.yaosamo.NothingWriter", category: "Persistence")
@@ -55,7 +55,7 @@ extension Item {
             .split(whereSeparator: \.isNewline)
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .first { !$0.isEmpty && !ImageToken.isTokenLine($0) } ?? ""
-        return firstLine.isEmpty ? "Untitled" : firstLine
+        return firstLine.isEmpty ? String(localized: "Untitled", comment: "Note with no text") : firstLine
     }
 
     // Creates an empty note above the other notes in the same folder (nil = unfiled).
@@ -86,7 +86,7 @@ extension Item {
         undoManager?.registerUndo(withTarget: item) { [weak undoManager] item in
             item.delete(in: context, undoManager: undoManager)
         }
-        undoManager?.setActionName("New Note")
+        undoManager?.setActionName(String(localized: "New Note"))
 
         NotificationCenter.default.post(name: .noteCreated, object: item.objectID)
         return item
@@ -141,7 +141,7 @@ extension Item {
             context.saveIfNeeded()
             undoManager?.registerUndo(withTarget: restored) { $0.delete(in: context, undoManager: undoManager) }
         }
-        undoManager?.setActionName("Delete Note")
+        undoManager?.setActionName(String(localized: "Delete Note"))
     }
 }
 
@@ -149,12 +149,12 @@ extension Folder {
 
     var displayName: String {
         let trimmed = (name ?? "").trimmingCharacters(in: .whitespaces)
-        return trimmed.isEmpty ? "Untitled folder" : trimmed
+        return trimmed.isEmpty ? String(localized: "Untitled folder") : trimmed
     }
 
     // Creates a folder below the existing ones
     @discardableResult
-    static func create(in context: NSManagedObjectContext, name: String = "New folder") -> Folder {
+    static func create(in context: NSManagedObjectContext, name: String = String(localized: "New folder", comment: "Default name of a new folder")) -> Folder {
         let request = NSFetchRequest<Folder>(entityName: "Folder")
         request.sortDescriptors = [NSSortDescriptor(key: "orderIndex", ascending: false)]
         request.fetchLimit = 1

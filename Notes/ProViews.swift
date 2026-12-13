@@ -19,13 +19,13 @@ private enum ProFeature: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .folders: "Folders"
-        case .themes: "Themes"
-        case .images: "Images in notes"
-        case .notes: "Unlimited notes"
-        case .lists: "Lists and tasks"
-        case .sync: "Mac, iPhone and iPad"
-        case .next: "Everything that comes next"
+        case .folders: String(localized: "Folders")
+        case .themes: String(localized: "Themes")
+        case .images: String(localized: "Images in notes")
+        case .notes: String(localized: "Unlimited notes")
+        case .lists: String(localized: "Lists and tasks")
+        case .sync: String(localized: "Mac, iPhone and iPad")
+        case .next: String(localized: "Everything that comes next")
         }
     }
 
@@ -255,14 +255,14 @@ struct PaywallView: View {
     @ViewBuilder
     private var planPicker: some View {
         let lifetime = price(store.lifetime, demo: "demoPrice")
-        let yearly = price(store.yearly, demo: "demoYearlyPrice").map { "\($0) / year" }
+        let yearly = price(store.yearly, demo: "demoYearlyPrice").map { String(localized: "\($0) / year", comment: "Yearly plan price, e.g. $11.99 / year") }
         if isWide {
-            planRow(.lifetime, title: "Lifetime", price: lifetime)
-            planRow(.yearly, title: "Yearly", price: yearly)
+            planRow(.lifetime, title: String(localized: "Lifetime"), price: lifetime)
+            planRow(.yearly, title: String(localized: "Yearly"), price: yearly)
         } else {
             HStack(spacing: 10) {
-                planRow(.lifetime, title: "Lifetime", price: lifetime)
-                planRow(.yearly, title: "Yearly", price: yearly)
+                planRow(.lifetime, title: String(localized: "Lifetime"), price: lifetime)
+                planRow(.yearly, title: String(localized: "Yearly"), price: yearly)
             }
         }
     }
@@ -274,7 +274,7 @@ struct PaywallView: View {
     // The outline and the filled dot mark the selected plan
     private func planRow(_ value: Plan, title: String, price: String?) -> some View {
         let selected = plan == value
-        let priceText = Text(price ?? (store.didLoadProducts ? "Unavailable" : "…"))
+        let priceText = Text(price ?? (store.didLoadProducts ? String(localized: "Unavailable", comment: "Price could not be loaded") : "…"))
             .foregroundColor(selected ? palette.text : palette.secondaryText)
         return Button {
             withAnimation(.easeInOut(duration: 0.15)) { plan = value }
@@ -313,7 +313,7 @@ struct PaywallView: View {
         Button {
             if let product = selectedProduct { Task { await store.purchase(product) } }
         } label: {
-            Text(store.isPurchasing ? "…" : "Get Nothing Pro")
+            (store.isPurchasing ? Text(verbatim: "…") : Text("Get Nothing Pro"))
                 .font(.system(size: 14, weight: .medium, design: .monospaced))
                 .foregroundColor(palette.background)
                 .frame(maxWidth: .infinity)
@@ -377,10 +377,10 @@ struct MoreMenu: View {
 
     var body: some View {
         #if os(macOS)
-        AppMenuButton(systemName: "ellipsis", iconsize: iconSize, label: "More", help: "Theme and Nothing Pro") {
+        AppMenuButton(systemName: "ellipsis", iconsize: iconSize, label: String(localized: "More"), help: String(localized: "Theme and Nothing Pro")) {
             var items: [AppMenuItem] = []
             if !store.isPro {
-                items.append(AppMenuItem("Unlock Nothing Pro…", image: "sparkle") {
+                items.append(AppMenuItem(String(localized: "Unlock Nothing Pro…"), image: "sparkle") {
                     NotificationCenter.default.post(name: .showPaywall, object: nil)
                 })
                 items.append(.separator)
@@ -394,10 +394,10 @@ struct MoreMenu: View {
                     }
                 }
             }
-            items.append(AppMenuItem("Theme", children: themes))
+            items.append(AppMenuItem(String(localized: "Theme"), children: themes))
             if store.isPro {
                 items.append(.separator)
-                items.append(AppMenuItem("Nothing Pro: unlocked") {
+                items.append(AppMenuItem(String(localized: "Nothing Pro: unlocked")) {
                     NotificationCenter.default.post(name: .showPaywall, object: nil)
                 })
             }

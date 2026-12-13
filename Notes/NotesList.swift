@@ -99,7 +99,7 @@ struct NotesList: View {
                 NewItemMenu(iconsize: 13)
                 MoreMenu(iconSize: 12)
                 CircleIconButton(systemName: "sidebar.right",
-                                 label: "Show or hide notes",
+                                 label: String(localized: "Show or hide notes"),
                                  iconsize: 12,
                                  action: toggleSidebar)
                     .keyboardShortcut("s", modifiers: [.control, .command])
@@ -306,8 +306,8 @@ struct NotesList: View {
                     .font(.system(size: 10, weight: Font.Weight.thin, design: .monospaced))
                     .foregroundColor(palette.secondaryText)
                     .fixedSize()
-                matchButton("chevron.up", label: "Previous match") { stepMatch(-1) }
-                matchButton("chevron.down", label: "Next match") { stepMatch(1) }
+                matchButton("chevron.up", label: String(localized: "Previous match")) { stepMatch(-1) }
+                matchButton("chevron.down", label: String(localized: "Next match")) { stepMatch(1) }
             }
             if !searchText.isEmpty {
                 Button {
@@ -400,7 +400,7 @@ struct NotesList: View {
             .contextMenu {
                 Menu("Move to") {
                     // Creates a folder, moves the note into it, then the folder name is edited inline
-                    Button(store.isPro ? "New Folder" : "New Folder · Pro") {
+                    Button(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro")) {
                         if store.requirePro() {
                             withAnimation {
                                 let folder = Folder.create(in: viewContext)

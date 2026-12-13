@@ -34,7 +34,7 @@ struct FolderRow: View {
                 .frame(width: 12, height: 12)
                 .contentShape(Rectangle())
                 .onTapGesture(perform: toggle)
-                .accessibilityLabel(isExpanded ? "Collapse" : "Expand")
+                .accessibilityLabel(isExpanded ? Text("Collapse") : Text("Expand"))
 
             if isRenaming {
                 TextField("Folder name", text: $draft)
