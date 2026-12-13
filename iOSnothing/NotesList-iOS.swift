@@ -33,6 +33,7 @@ struct NotesList: View {
     @State private var listVisible = true
     @State private var collapsedFolders: Set<NSManagedObjectID> = []
     @State private var renamingFolderID: NSManagedObjectID?
+    @State private var renamingNoteID: NSManagedObjectID?
 
     private var unfiledItems: [Item] {
         items.filter { $0.folder == nil }
@@ -114,23 +115,15 @@ struct NotesList: View {
         .background(palette.background)
     }
 
+    // A plain stack rather than a List: a List keeps drags that start in its rows to itself,
+    // so notes couldn't be dropped onto other notes or folders
     private var noteList: some View {
-            ZStack(alignment: .bottom) {
-                List {
-                    //Empty text works as padding above list
-                    Text("")
-                        .listRowSeparator(.hidden)
-                        .listRowBackground(Color.clear)
-
-                    let unfiled = unfiledItems
-                    ForEach(unfiled) { item in
+        ZStack(alignment: .bottom) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(unfiledItems) { item in
                         noteRow(item)
                     }
-                    .onMove { Item.reorder(unfiled, from: $0, to: $1, in: viewContext) }
-                    .onDelete { delete(unfiled, at: $0) }
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
-                    .listRowSeparator(.hidden)
 
                     ForEach(folders) { folder in
                         let isExpanded = !collapsedFolders.contains(folder.objectID)
@@ -140,7 +133,11 @@ struct NotesList: View {
                                   toggle: { toggle(folder) },
                                   renamingID: $renamingFolderID)
                             .foregroundColor(palette.text)
-                            .padding([.top, .bottom], 8)
+                            .frame(minHeight: rowHeight)
+                            .contentShape(Rectangle())
+                            .acceptsNoteDrop { note in
+                                withAnimation { note.move(to: folder, in: viewContext) }
+                            }
                             .contextMenu {
                                 Button("Rename") {
                                     renamingFolderID = folder.objectID
@@ -151,47 +148,49 @@ struct NotesList: View {
                                     }
                                 }
                             }
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
-                            .listRowSeparator(.hidden)
-                        
+
                         if isExpanded {
-                            let folderItems = items(in: folder)
-                            ForEach(folderItems) { item in
+                            ForEach(items(in: folder)) { item in
                                 noteRow(item)
-                                    .padding(.leading, 18) // line up with the folder name
                             }
-                            .onMove { Item.reorder(folderItems, from: $0, to: $1, in: viewContext) }
-                            .onDelete { delete(folderItems, at: $0) }
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
-                            .listRowSeparator(.hidden)
                         }
                     }
                 }
-                .listStyle(.inset)
-                .scrollContentBackground(.hidden)
-                .padding(.leading, 24)
-                .overlay {
-                    if items.isEmpty && folders.isEmpty {
-                        EmptyStateView()
-                    }
+                .padding(.leading, 32)
+                .padding(.trailing, 16)
+                .padding(.top, 44)
+                // Clear of the buttons at the bottom
+                .padding(.bottom, 88)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .overlay {
+                if items.isEmpty && folders.isEmpty {
+                    EmptyStateView()
                 }
-                HStack(spacing: 8) {
-                    SyncStatusView()
-                        .padding(.leading, 32)
-                    Spacer()
-                    MoreMenu()
-                    NewItemMenu(iconsize: 16)
-                        .padding([.trailing], 8)
-                }
-            } //ztack new
-            .background(isWide ? Color.clear : palette.background)
+            }
+            HStack(spacing: 8) {
+                SyncStatusView()
+                    .padding(.leading, 32)
+                Spacer()
+                MoreMenu()
+                NewFolderButton(iconsize: 16)
+                NewNoteButton(iconsize: 16)
+                    .padding([.trailing], 8)
+            }
+        } //ztack new
+        .background(isWide ? Color.clear : palette.background)
     }
+
+    private let rowHeight: CGFloat = 47
 
     @ViewBuilder
     private func noteRowLink(_ item: Item) -> some View {
-        if isWide {
+        if renamingNoteID == item.objectID {
+            NoteName(item: item, renamingID: $renamingNoteID)
+                .font(.system(size: 18, weight: Font.Weight.thin, design: .monospaced))
+                .foregroundColor(palette.text)
+                .padding(.horizontal, isWide ? 8 : 0)
+        } else if isWide {
             // Wide layout: rows select the note shown in the editor beside the list
             Button {
                 selection = item.objectID
@@ -209,59 +208,61 @@ struct NotesList: View {
             }
             .buttonStyle(.plain)
         } else {
-            ZStack {
-                NavigationLink(destination: EditorView(item: item)) {
-                    Text(item.displayTitle)
-                        .font(.system(size: 18, weight: Font.Weight.thin, design: .monospaced))
-                        .foregroundColor(palette.text)
-                        .padding([.top, .bottom], 8)
-                }
-                .navigationBarHidden(true)
-
-                // Covers the row's disclosure chevron
-                HStack {
-                    Spacer()
-                    Text(" ")
-                        .frame(width: 48, height: 48)
-                        .background(palette.background)
-                        .offset(x: 8, y: 0)
-                }
-            } //z
+            NavigationLink(destination: EditorView(item: item)) {
+                Text(item.displayTitle)
+                    .font(.system(size: 18, weight: Font.Weight.thin, design: .monospaced))
+                    .foregroundColor(palette.text)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, minHeight: rowHeight, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .navigationBarHidden(true)
         }
     }
 
     private func noteRow(_ item: Item) -> some View {
         noteRowLink(item)
-        .contextMenu {
-            Menu("Move to") {
-                // Creates a folder, moves the note into it, then the folder name is edited inline
-                Button(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro")) {
-                    if store.requirePro() {
-                        withAnimation {
-                            let folder = Folder.create(in: viewContext)
-                            item.move(to: folder, in: viewContext)
+            // Notes in a folder line up with its name. Set from the note, not the row's place: a row
+            // keeps its view when a drop moves the note into or out of a folder
+            .padding(.leading, item.folder == nil ? 0 : 18)
+            .frame(maxWidth: .infinity, minHeight: rowHeight, alignment: .leading)
+            .contentShape(Rectangle())
+            .draggableNote(item)
+            .acceptsNoteDrop { NoteDrag.drop($0, on: item, zone: $1, store: store, in: viewContext) }
+            .contextMenu {
+                Button("Rename") {
+                    renamingNoteID = item.objectID
+                }
+                Menu("Move to") {
+                    // Creates a folder, moves the note into it, then the folder name is edited inline
+                    Button(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro")) {
+                        if store.requirePro() {
+                            withAnimation {
+                                let folder = Folder.create(in: viewContext)
+                                item.move(to: folder, in: viewContext)
+                            }
                         }
                     }
-                }
-                if item.folder != nil || !folders.isEmpty {
-                    Divider()
-                }
-                if item.folder != nil {
-                    Button("No folder") {
-                        withAnimation { item.move(to: nil, in: viewContext) }
+                    if item.folder != nil || !folders.isEmpty {
+                        Divider()
+                    }
+                    if item.folder != nil {
+                        Button("No folder") {
+                            withAnimation { item.move(to: nil, in: viewContext) }
+                        }
+                    }
+                    ForEach(folders) { folder in
+                        Button(folder.displayName) {
+                            withAnimation { item.move(to: folder, in: viewContext) }
+                        }
+                        .disabled(item.folder == folder)
                     }
                 }
-                ForEach(folders) { folder in
-                    Button(folder.displayName) {
-                        withAnimation { item.move(to: folder, in: viewContext) }
-                    }
-                    .disabled(item.folder == folder)
+                Button("Delete", role: .destructive) {
+                    withAnimation { item.delete(in: viewContext, undoManager: undoManager) }
                 }
             }
-            Button("Delete", role: .destructive) {
-                withAnimation { item.delete(in: viewContext, undoManager: undoManager) }
-            }
-        }
     }
 
     private func toggle(_ folder: Folder) {
@@ -271,13 +272,6 @@ struct NotesList: View {
             } else {
                 collapsedFolders.insert(folder.objectID)
             }
-        }
-    }
-
-
-    private func delete(_ group: [Item], at offsets: IndexSet) {
-        withAnimation {
-            offsets.map { group[$0] }.forEach { $0.delete(in: viewContext, undoManager: undoManager) }
         }
     }
 }

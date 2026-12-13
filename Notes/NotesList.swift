@@ -40,6 +40,7 @@ struct NotesList: View {
     @State private var dragStartWidth: Double?
     @State private var collapsedFolders: Set<NSManagedObjectID> = []
     @State private var renamingFolderID: NSManagedObjectID?
+    @State private var renamingNoteID: NSManagedObjectID?
     @State private var searchText = ""
     @FocusState private var searchFocused: Bool
     @FocusState private var listFocused: Bool
@@ -96,7 +97,7 @@ struct NotesList: View {
         // slides with the others instead of waiting for the pointer to leave it
         .overlay(alignment: .topTrailing) {
             HStack(spacing: 0) {
-                NewItemMenu(iconsize: 13)
+                NewNoteButton(iconsize: 13)
                 MoreMenu(iconSize: 12)
                 CircleIconButton(systemName: "sidebar.right",
                                  label: String(localized: "Show or hide notes"),
@@ -269,9 +270,14 @@ struct NotesList: View {
                 }
             }
 
-            SyncStatusView()
-                .padding(.horizontal, 20)
-                .padding(.bottom, 16)
+            HStack(spacing: 0) {
+                SyncStatusView()
+                Spacer(minLength: 8)
+                NewFolderButton(iconsize: 12)
+            }
+            .padding(.leading, 20)
+            .padding(.trailing, 8)
+            .padding(.bottom, 6)
         }
         .background(SidebarMaterial())
     }
@@ -369,6 +375,9 @@ struct NotesList: View {
                       font: .system(size: 12, weight: Font.Weight.thin, design: .monospaced),
                       toggle: { toggle(folder) },
                       renamingID: $renamingFolderID)
+                .acceptsNoteDrop { note in
+                    withAnimation { note.move(to: folder, in: viewContext) }
+                }
                 .contextMenu {
                     Button("Rename") {
                         renamingFolderID = folder.objectID
@@ -392,12 +401,20 @@ struct NotesList: View {
     }
 
     private func noteRow(_ item: Item) -> some View {
-        Text(item.displayTitle)
+        NoteName(item: item, renamingID: $renamingNoteID)
             .font(.system(size: 12, weight: Font.Weight.thin, design: .monospaced))
-            .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            // Double-click renames; single clicks still select the row
+            .simultaneousGesture(TapGesture(count: 2).onEnded { renamingNoteID = item.objectID })
             .tag(item.objectID)
-            // Deleting with right click
+            // The list's own drag (it reorders) carries the note, so it can also be dropped onto notes and folders
+            .itemProvider { NoteDrag.provider(for: item) }
+            .acceptsNoteDrop { NoteDrag.drop($0, on: item, zone: $1, store: store, in: viewContext) }
             .contextMenu {
+                Button("Rename") {
+                    renamingNoteID = item.objectID
+                }
                 Menu("Move to") {
                     // Creates a folder, moves the note into it, then the folder name is edited inline
                     Button(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro")) {

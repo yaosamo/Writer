@@ -1,5 +1,5 @@
 //
-//  AddNote.swift (new note / folder menu, shared buttons)
+//  AddNote.swift (new note button, shared buttons and menus)
 //  Notes
 //
 //  Created by Yaroslav Samoylov on 12/23/21.
@@ -17,45 +17,15 @@ extension Notification.Name {
     static let searchRequested = Notification.Name("searchRequested")
 }
 
-// "+" menu: new note, or new folder (Pro). ⌘N / ⇧⌘N do the same from the File menu
-struct NewItemMenu: View {
-    @Environment(Store.self) private var store
-
+// "+": a new note, in the folder of the note being edited. ⌘N does the same from the File menu.
+// Folders are made from the note list (NewFolderButton)
+struct NewNoteButton: View {
     let iconsize: CGFloat
 
     var body: some View {
-        #if os(macOS)
-        AppMenuButton(systemName: "plus", iconsize: iconsize, label: String(localized: "New"), help: String(localized: "New note or folder")) {
-            [
-                AppMenuItem(String(localized: "New Note"), image: "square.and.pencil") {
-                    NotificationCenter.default.post(name: .newNoteRequested, object: nil)
-                },
-                AppMenuItem(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro"),
-                            image: store.isPro ? "folder.badge.plus" : "lock") {
-                    NotificationCenter.default.post(name: .newFolderRequested, object: nil)
-                },
-            ]
+        CircleIconButton(systemName: "plus", label: String(localized: "New Note"), iconsize: iconsize) {
+            NotificationCenter.default.post(name: .newNoteRequested, object: nil)
         }
-        #else
-        Menu {
-            Button {
-                NotificationCenter.default.post(name: .newNoteRequested, object: nil)
-            } label: {
-                Label("New Note", systemImage: "square.and.pencil")
-            }
-            Button {
-                NotificationCenter.default.post(name: .newFolderRequested, object: nil)
-            } label: {
-                Label(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro"),
-                      systemImage: store.isPro ? "folder.badge.plus" : "lock")
-            }
-        } label: {
-            CircleIcon(systemName: "plus", iconsize: iconsize)
-        }
-        .circleMenuStyle()
-        .accessibilityLabel("New")
-        .help("New note or folder")
-        #endif
     }
 }
 
@@ -242,9 +212,8 @@ extension View {
 }
 
 
-struct NewItemMenu_Previews: PreviewProvider {
+struct NewNoteButton_Previews: PreviewProvider {
     static var previews: some View {
-        NewItemMenu(iconsize: 24)
-            .environment(Store.shared)
+        NewNoteButton(iconsize: 24)
     }
 }

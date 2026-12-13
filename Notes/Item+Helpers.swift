@@ -112,6 +112,20 @@ extension Item {
         context.saveIfNeeded()
     }
 
+    // Drag and drop: puts the note just above or below another, in that note's folder
+    func place(nextTo target: Item, after: Bool, in context: NSManagedObjectContext) {
+        guard target != self else { return }
+        let request = NSFetchRequest<Item>(entityName: "Item")
+        request.predicate = target.folder.map { NSPredicate(format: "folder == %@", $0) } ?? NSPredicate(format: "folder == nil")
+        request.sortDescriptors = [NSSortDescriptor(key: "orderIndex", ascending: true)]
+        var group = ((try? context.fetch(request)) ?? []).filter { $0 != self }
+        guard let index = group.firstIndex(of: target) else { return }
+        group.insert(self, at: after ? index + 1 : index)
+        folder = target.folder
+        Item.renumber(group)
+        context.saveIfNeeded()
+    }
+
     // Writes 0...n order indexes, touching only notes whose index changed to keep CloudKit uploads small
     private static func renumber(_ items: [Item]) {
         for (index, item) in items.enumerated() {

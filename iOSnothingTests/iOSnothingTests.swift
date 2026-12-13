@@ -50,6 +50,26 @@ final class iOSnothingTests: XCTestCase {
         XCTAssertEqual(try notes(in: nil), [b, a, c])
     }
 
+    func testPlacingANoteNextToAnotherJoinsItsFolder() throws {
+        let folder = Folder.create(in: context, name: "Projects")
+        let a = Item.create(in: context)
+        let b = Item.create(in: context)
+        let filed = Item.create(in: context, folder: folder)
+
+        // Unfiled order is b, a: drop b just below a
+        b.place(nextTo: a, after: true, in: context)
+        XCTAssertEqual(try notes(in: nil), [a, b])
+
+        // Above a note in a folder: moves into the folder, above it
+        a.place(nextTo: filed, after: false, in: context)
+        XCTAssertEqual(try notes(in: folder), [a, filed])
+        XCTAssertEqual(try notes(in: nil), [b])
+
+        // Next to itself: nothing changes
+        a.place(nextTo: a, after: true, in: context)
+        XCTAssertEqual(try notes(in: folder), [a, filed])
+    }
+
     func testNotesAreOrderedPerFolder() throws {
         let folder = Folder.create(in: context, name: "Projects")
         let loose = Item.create(in: context)
