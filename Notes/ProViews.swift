@@ -42,6 +42,91 @@ private enum ProFeature: String, CaseIterable {
               let time = try? await AVURLAsset(url: url).load(.duration) else { return 6 }
         return max(3, time.seconds)
     }
+
+    // What the clip shows, timed to it: seconds from the start, then the line.
+    // Drawn over the video instead of burned in, so it can be translated.
+    var captions: [(at: Double, text: String)] {
+        #if os(macOS)
+        switch self {
+        case .folders: [(0.15, String(localized: "New Folder from +", comment: "Paywall clip caption: the + button makes a folder")),
+                        (4.6, String(localized: "Right-click a note › Move to", comment: "Paywall clip caption (Mac); 'Move to' is the menu item"))]
+        case .themes: [(0.15, String(localized: "Pick a theme from …", comment: "Paywall clip caption; … is the More button"))]
+        case .images: [(0.45, String(localized: "Paste a photo or a screenshot", comment: "Paywall clip caption")),
+                       (7.4, String(localized: "Click it to see it full size", comment: "Paywall clip caption (Mac): click an image in a note"))]
+        case .notes: [(0.4, String(localized: "As many notes as you like", comment: "Paywall clip caption"))]
+        case .lists: [(0.5, String(localized: "Type - for a list, [] for a task", comment: "Paywall clip caption: typing - starts a list, [] a task; keep - and [] as is")),
+                      (9.5, String(localized: "Click a box to tick it off", comment: "Paywall clip caption (Mac): click a task's box"))]
+        case .sync: [(0.5, String(localized: "Your notes on every device", comment: "Paywall clip caption"))]
+        case .next: [(2.6, String(localized: "Every new feature is included", comment: "Paywall clip caption"))]
+        }
+        #else
+        switch self {
+        case .folders: [(0.3, String(localized: "Tap a folder to fold it", comment: "Paywall clip caption (iPhone, iPad)")),
+                        (4.8, String(localized: "New Folder from +", comment: "Paywall clip caption: the + button makes a folder"))]
+        case .themes: [(0.3, String(localized: "Pick a theme from …", comment: "Paywall clip caption; … is the More button"))]
+        case .images: [(0.4, String(localized: "Paste a photo or a screenshot", comment: "Paywall clip caption")),
+                       (5.5, String(localized: "It fits the page", comment: "Paywall clip caption: a pasted image fits the page width")),
+                       (10.4, String(localized: "Tap to see it full size", comment: "Paywall clip caption (iPhone, iPad): tap an image in a note"))]
+        case .notes: [(0.4, String(localized: "As many notes as you like", comment: "Paywall clip caption"))]
+        case .lists: [(0.5, String(localized: "Type - for a list, [] for a task", comment: "Paywall clip caption: typing - starts a list, [] a task; keep - and [] as is")),
+                      (5.3, String(localized: "Tap a box to tick it off", comment: "Paywall clip caption (iPhone, iPad): tap a task's box"))]
+        case .sync: [(0.5, String(localized: "Your notes on every device", comment: "Paywall clip caption"))]
+        case .next: [(2.1, String(localized: "Every new feature is included", comment: "Paywall clip caption"))]
+        }
+        #endif
+    }
+}
+
+// The playing clip's caption: a pill near the bottom that steps through its lines
+private struct ClipCaption: View {
+    let feature: ProFeature
+    @State private var text: String?
+
+    // Sized to the clip, as the captions used to be in the recordings
+    #if os(macOS)
+    private let fontRatio: CGFloat = 0.032
+    private let bottomRatio: CGFloat = 0.06
+    #else
+    private let fontRatio: CGFloat = 0.042
+    private let bottomRatio: CGFloat = 0.078
+    #endif
+
+    var body: some View {
+        GeometryReader { geo in
+            let size = geo.size.width * fontRatio
+            ZStack {
+                if let text {
+                    Text(text)
+                        .font(.system(size: size, weight: .light, design: .monospaced))
+                        .foregroundStyle(Color(white: 0.9))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                        .padding(.horizontal, size * 0.85)
+                        .padding(.vertical, size * 0.5)
+                        .background(Capsule().fill(Color(white: 0.09).opacity(0.85)))
+                        .frame(maxWidth: geo.size.width * 0.9)
+                        .id(text)
+                        .transition(.opacity)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            .padding(.bottom, geo.size.width * bottomRatio)
+        }
+        .allowsHitTesting(false)
+        .task {
+            let start = ContinuousClock.now
+            for cue in feature.captions {
+                try? await Task.sleep(until: start + .seconds(cue.at), clock: .continuous)
+                guard !Task.isCancelled else { return }
+                withAnimation(.easeInOut(duration: 0.25)) { text = cue.text }
+            }
+            let end = await feature.duration() - 0.3
+            try? await Task.sleep(until: start + .seconds(end), clock: .continuous)
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 0.25)) { text = nil }
+        }
+    }
 }
 
 private enum Plan { case lifetime, yearly }
@@ -148,6 +233,7 @@ struct PaywallView: View {
         LoopingVideo(resource: feature.clip)
             .id(feature)
             .background(Color.black)
+            .overlay { ClipCaption(feature: feature).id(feature) }
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .accessibilityHidden(true)
     }
