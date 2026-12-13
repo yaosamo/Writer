@@ -27,6 +27,12 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: .showPaywall)) { _ in
             showPaywall = true
         }
+        #if DEBUG
+        // -demoPaywall YES: opens on the paywall, to check its clips and captions
+        .onAppear {
+            if UserDefaults.standard.bool(forKey: "demoPaywall") { showPaywall = true }
+        }
+        #endif
     }
 }
 

@@ -56,8 +56,8 @@ private enum ProFeature: String, CaseIterable {
     // (iPhone and iPad clips are recorded per language with their captions; see AppStore/paywall-clips.)
     var captions: [(at: Double, text: String)] {
         switch self {
-        case .folders: [(0.15, String(localized: "New Folder from +", comment: "Paywall clip caption: the + button makes a folder")),
-                        (4.6, String(localized: "Right-click a note › Move to", comment: "Paywall clip caption (Mac); 'Move to' is the menu item"))]
+        case .folders: [(0.15, String(localized: "Drop a note on another: a folder", comment: "Paywall clip caption: dropping a note onto another note makes a folder")),
+                        (8.3, String(localized: "Right-click a note › Move to", comment: "Paywall clip caption (Mac); 'Move to' is the menu item"))]
         case .themes: [(0.15, String(localized: "Pick a theme from …", comment: "Paywall clip caption; … is the More button"))]
         case .images: [(0.45, String(localized: "Paste a photo or a screenshot", comment: "Paywall clip caption")),
                        (7.4, String(localized: "Click it to see it full size", comment: "Paywall clip caption (Mac): click an image in a note"))]
