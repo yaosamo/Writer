@@ -121,9 +121,7 @@ struct NotesList: View {
         ZStack(alignment: .bottom) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    ForEach(unfiledItems) { item in
-                        noteRow(item)
-                    }
+                    NewFolderRow(font: .system(size: 18, weight: Font.Weight.thin, design: .monospaced), height: rowHeight)
 
                     ForEach(folders) { folder in
                         let isExpanded = !collapsedFolders.contains(folder.objectID)
@@ -155,6 +153,11 @@ struct NotesList: View {
                             }
                         }
                     }
+
+                    // Notes outside folders, below the folders
+                    ForEach(unfiledItems) { item in
+                        noteRow(item)
+                    }
                 }
                 .padding(.leading, 32)
                 .padding(.trailing, 16)
@@ -173,7 +176,6 @@ struct NotesList: View {
                     .padding(.leading, 32)
                 Spacer()
                 MoreMenu()
-                NewFolderButton(iconsize: 16)
                 NewNoteButton(iconsize: 16)
                     .padding([.trailing], 8)
             }

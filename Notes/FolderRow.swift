@@ -259,23 +259,33 @@ extension View {
     }
 }
 
-// New folder, at the bottom of the note list. A note dropped on it starts the folder
-struct NewFolderButton: View {
+// "New Folder", the first row of the note list: styled like a folder, a + where the chevron is.
+// A note dropped on it starts the folder
+struct NewFolderRow: View {
     @Environment(Store.self) private var store
     @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.palette) private var palette
 
-    let iconsize: CGFloat
+    let font: Font
+    let height: CGFloat
 
     var body: some View {
-        CircleIconButton(systemName: "folder.badge.plus",
-                         label: store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro"),
-                         iconsize: iconsize) {
+        Button {
             NotificationCenter.default.post(name: .newFolderRequested, object: nil)
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "plus")
+                    .font(.system(size: 10, weight: .semibold))
+                    .frame(width: 12, height: 12)
+                Text(store.isPro ? String(localized: "New Folder") : String(localized: "New Folder · Pro"))
+                    .font(font)
+                    .lineLimit(1)
+            }
+            .foregroundColor(palette.secondaryText)
+            .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
+            .contentShape(Rectangle())
         }
-        #if os(macOS)
-        .acceptsNoteDrop(radius: 19, inset: 3) { NoteDrag.dropInNewFolder($0, store: store, in: viewContext) }
-        #else
-        .acceptsNoteDrop(radius: 28, inset: -4) { NoteDrag.dropInNewFolder($0, store: store, in: viewContext) }
-        #endif
+        .buttonStyle(.plain)
+        .acceptsNoteDrop { NoteDrag.dropInNewFolder($0, store: store, in: viewContext) }
     }
 }

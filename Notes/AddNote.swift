@@ -18,7 +18,7 @@ extension Notification.Name {
 }
 
 // "+": a new note, in the folder of the note being edited. ⌘N does the same from the File menu.
-// Folders are made from the note list (NewFolderButton)
+// Folders are made from the note list (NewFolderRow)
 struct NewNoteButton: View {
     let iconsize: CGFloat
 

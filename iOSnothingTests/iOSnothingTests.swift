@@ -123,10 +123,10 @@ final class iOSnothingTests: XCTestCase {
         XCTAssertEqual(try notes(in: nil).map(\.id), [id])
     }
 
-    func testFoldersAppendInOrder() throws {
+    func testNewFoldersGoOnTop() throws {
         let a = Folder.create(in: context, name: "A")
         let b = Folder.create(in: context, name: "B")
-        XCTAssertLessThan(a.orderIndex, b.orderIndex)
+        XCTAssertLessThan(b.orderIndex, a.orderIndex)
         XCTAssertEqual(Folder.create(in: context, name: " ").displayName, "Untitled folder")
     }
 }

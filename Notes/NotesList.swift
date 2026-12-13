@@ -66,7 +66,7 @@ struct NotesList: View {
 
     // First row of the list as shown, where ↓ from the search field lands
     private var firstRowID: NSManagedObjectID? {
-        query.isEmpty ? unfiledItems.first?.objectID : searchResults.first?.objectID
+        visibleRowIDs.first
     }
 
     // Notes whose name or text contains the query, in list order regardless of folder
@@ -239,23 +239,32 @@ struct NotesList: View {
         VStack(alignment: .leading, spacing: 0) {
             searchField
 
-            List(selection: $selection) {
-                if !query.isEmpty {
-                    ForEach(searchResults) { item in
-                        noteRow(item)
+            // A plain stack rather than a List: a List keeps drags that start in its rows to itself,
+            // so notes couldn't be dropped onto other notes or folders
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        if !query.isEmpty {
+                            ForEach(searchResults) { item in
+                                noteRow(item)
+                            }
+                        } else {
+                            NewFolderRow(font: .system(size: 12, weight: Font.Weight.thin, design: .monospaced), height: rowHeight)
+                                .padding(.leading, 8)
+                            browseRows
+                        }
                     }
-                } else {
-                    browseRows
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 6)
                 }
-            }
-            .listStyle(.sidebar)
-            .scrollContentBackground(.hidden)
-            .focused($listFocused)
-            // ↑ on the first row goes back to the search field
-            .onKeyPress(.upArrow) {
-                guard selection == firstRowID else { return .ignored }
-                searchFocused = true
-                return .handled
+                .focusable()
+                .focusEffectDisabled()
+                .focused($listFocused)
+                .onKeyPress(.upArrow) { step(-1) }
+                .onKeyPress(.downArrow) { step(1) }
+                .onChange(of: selection) { _, id in
+                    if let id { proxy.scrollTo(id) }
+                }
             }
             .overlay {
                 if !query.isEmpty && searchResults.isEmpty {
@@ -270,14 +279,9 @@ struct NotesList: View {
                 }
             }
 
-            HStack(spacing: 0) {
-                SyncStatusView()
-                Spacer(minLength: 8)
-                NewFolderButton(iconsize: 12)
-            }
-            .padding(.leading, 20)
-            .padding(.trailing, 8)
-            .padding(.bottom, 6)
+            SyncStatusView()
+                .padding(.horizontal, 20)
+                .padding(.bottom, 16)
         }
         .background(SidebarMaterial())
     }
@@ -363,11 +367,6 @@ struct NotesList: View {
     // Notes and folders as arranged by the user, shown while not searching
     @ViewBuilder
     private var browseRows: some View {
-        ForEach(unfiledItems) { item in
-            noteRow(item)
-        }
-        .onMove { move(unfiledItems, from: $0, to: $1) }
-
         ForEach(folders) { folder in
             let isExpanded = !collapsedFolders.contains(folder.objectID)
             FolderRow(folder: folder,
@@ -375,6 +374,8 @@ struct NotesList: View {
                       font: .system(size: 12, weight: Font.Weight.thin, design: .monospaced),
                       toggle: { toggle(folder) },
                       renamingID: $renamingFolderID)
+                .padding(.leading, 8)
+                .frame(minHeight: rowHeight)
                 .acceptsNoteDrop { note in
                     withAnimation { note.move(to: folder, in: viewContext) }
                 }
@@ -393,23 +394,34 @@ struct NotesList: View {
                 let folderItems = items(in: folder)
                 ForEach(folderItems) { item in
                     noteRow(item)
-                        .padding(.leading, 18) // line up with the folder name
                 }
-                .onMove { move(folderItems, from: $0, to: $1) }
             }
+        }
+
+        // Notes outside folders, below the folders
+        ForEach(unfiledItems) { item in
+            noteRow(item)
         }
     }
 
     private func noteRow(_ item: Item) -> some View {
         NoteName(item: item, renamingID: $renamingNoteID)
             .font(.system(size: 12, weight: Font.Weight.thin, design: .monospaced))
-            .frame(maxWidth: .infinity, alignment: .leading)
+            // Notes in a folder line up with its name; search results don't nest
+            .padding(.leading, item.folder != nil && query.isEmpty ? 26 : 8)
+            .padding(.trailing, 8)
+            .frame(maxWidth: .infinity, minHeight: rowHeight, alignment: .leading)
+            .background(palette.buttonHover.opacity(item.objectID == selection ? 1 : 0),
+                        in: RoundedRectangle(cornerRadius: 6, style: .continuous))
             .contentShape(Rectangle())
-            // Double-click renames; single clicks still select the row
+            .onTapGesture {
+                selection = item.objectID
+                listFocused = true
+            }
+            // Double-click renames; the first click has already selected the note
             .simultaneousGesture(TapGesture(count: 2).onEnded { renamingNoteID = item.objectID })
-            .tag(item.objectID)
-            // The list's own drag (it reorders) carries the note, so it can also be dropped onto notes and folders
-            .itemProvider { NoteDrag.provider(for: item) }
+            .id(item.objectID)
+            .draggableNote(item)
             .acceptsNoteDrop { NoteDrag.drop($0, on: item, zone: $1, store: store, in: viewContext) }
             .contextMenu {
                 Button("Rename") {
@@ -444,6 +456,34 @@ struct NotesList: View {
                     delete(item)
                 }
             }
+    }
+
+    private let rowHeight: CGFloat = 32
+
+    // Notes in the order the list shows them, for the arrow keys
+    private var visibleRowIDs: [NSManagedObjectID] {
+        if !query.isEmpty { return searchResults.map(\.objectID) }
+        var ids: [NSManagedObjectID] = []
+        for folder in folders where !collapsedFolders.contains(folder.objectID) {
+            ids += items(in: folder).map(\.objectID)
+        }
+        return ids + unfiledItems.map(\.objectID)
+    }
+
+    // ↑ / ↓ select the previous / next note; ↑ on the first one goes back to the search field
+    private func step(_ delta: Int) -> KeyPress.Result {
+        let ids = visibleRowIDs
+        guard let index = selection.flatMap({ ids.firstIndex(of: $0) }) else {
+            selection = ids.first
+            return .handled
+        }
+        let next = index + delta
+        if next < 0 {
+            searchFocused = true
+        } else if next < ids.count {
+            selection = ids[next]
+        }
+        return .handled
     }
 
     private func toggle(_ folder: Folder) {
@@ -493,10 +533,6 @@ struct NotesList: View {
         withAnimation {
             item.delete(in: viewContext, undoManager: undoManager)
         }
-    }
-
-    private func move(_ group: [Item], from source: IndexSet, to destination: Int) {
-        Item.reorder(group, from: source, to: destination, in: viewContext)
     }
 }
 

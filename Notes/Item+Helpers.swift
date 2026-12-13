@@ -166,18 +166,18 @@ extension Folder {
         return trimmed.isEmpty ? String(localized: "Untitled folder") : trimmed
     }
 
-    // Creates a folder below the existing ones
+    // Creates a folder above the existing ones, at the top of the list
     @discardableResult
     static func create(in context: NSManagedObjectContext, name: String = String(localized: "New folder", comment: "Default name of a new folder")) -> Folder {
         let request = NSFetchRequest<Folder>(entityName: "Folder")
-        request.sortDescriptors = [NSSortDescriptor(key: "orderIndex", ascending: false)]
+        request.sortDescriptors = [NSSortDescriptor(key: "orderIndex", ascending: true)]
         request.fetchLimit = 1
-        let lastIndex = (try? context.fetch(request).first?.orderIndex) ?? -1
+        let firstIndex = (try? context.fetch(request).first?.orderIndex) ?? 1
 
         let folder = Folder(context: context)
         folder.id = UUID()
         folder.name = name
-        folder.orderIndex = lastIndex == Int16.max ? lastIndex : lastIndex + 1
+        folder.orderIndex = firstIndex == Int16.min ? firstIndex : firstIndex - 1
         context.saveIfNeeded()
 
         NotificationCenter.default.post(name: .folderCreated, object: folder.objectID)
