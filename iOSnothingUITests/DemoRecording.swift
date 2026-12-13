@@ -175,13 +175,13 @@ final class DemoRecording: XCTestCase {
         app.staticTexts[folder].tap(); pause(1.2)
         app.staticTexts[folder].tap(); pause(1.0)
         caption(1)
-        app.buttons[L("New")].tap(); pause(0.6)
-        app.buttons[L("New Folder")].tap(); pause(0.8)
+        // Drop one list onto the other: they make a new folder, named in place
+        let row = { (title: String) in self.app.descendants(matching: .any).matching(identifier: title).firstMatch }
+        row(seedTitles[1]).press(forDuration: 0.6, thenDragTo: row(seedTitles[2]), withVelocity: 900, thenHoldForDuration: 0.5)
+        pause(1.0)
         let name = app.textFields[L("Folder name")]
         name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 20))
-        write(text("folderName"), into: name); name.typeText("\n"); pause(1.2)
-        app.buttons[seedTitles.count > 3 ? seedTitles[3] : "Chapter one"].firstMatch.tap(); pause(3)
-        app.buttons[L("Back")].tap(); pause(1)
+        write(text("listsFolder"), into: name); name.typeText("\n"); pause(2.5)
         mark("end")
     }
 

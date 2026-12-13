@@ -76,7 +76,7 @@
    "ios": {
     "folders": [
      "Tap a folder to fold it",
-     "New Folder from +"
+     "Drop a note on another: a folder"
     ],
     "themes": [
      "Pick a theme from …"
@@ -126,7 +126,8 @@
      "Your notes on every device"
     ]
    }
-  }
+  },
+  "listsFolder": "Lists"
  },
  "ja": {
   "seed": {
@@ -205,7 +206,7 @@
    "ios": {
     "folders": [
      "タップでフォルダを閉じる",
-     "＋でフォルダを作る"
+     "メモを重ねればフォルダに"
     ],
     "themes": [
      "テーマは … から"
@@ -255,7 +256,8 @@
      "どのデバイスでも同じメモ"
     ]
    }
-  }
+  },
+  "listsFolder": "リスト"
  },
  "zh-Hans": {
   "seed": {
@@ -334,7 +336,7 @@
    "ios": {
     "folders": [
      "轻点文件夹就能收起",
-     "用 + 新建文件夹"
+     "笔记拖到笔记上，就是文件夹"
     ],
     "themes": [
      "在 … 里换主题"
@@ -384,7 +386,8 @@
      "每台设备都能看到"
     ]
    }
-  }
+  },
+  "listsFolder": "清单"
  },
  "ru": {
   "seed": {
@@ -463,7 +466,7 @@
    "ios": {
     "folders": [
      "Папка сворачивается касанием",
-     "Новая папка — кнопкой +"
+     "Заметку на заметку — и папка"
     ],
     "themes": [
      "Тема — в меню …"
@@ -513,7 +516,8 @@
      "Заметки на всех устройствах"
     ]
    }
-  }
+  },
+  "listsFolder": "Списки"
  },
  "uk": {
   "seed": {
@@ -592,7 +596,7 @@
    "ios": {
     "folders": [
      "Папка згортається дотиком",
-     "Нова папка — кнопкою +"
+     "Нотатку на нотатку — і папка"
     ],
     "themes": [
      "Тема — в меню …"
@@ -642,7 +646,8 @@
      "Нотатки на всіх пристроях"
     ]
    }
-  }
+  },
+  "listsFolder": "Списки"
  },
  "pl": {
   "seed": {
@@ -721,7 +726,7 @@
    "ios": {
     "folders": [
      "Stuknij folder, by go zwinąć",
-     "Nowy folder pod +"
+     "Notatka na notatkę i jest folder"
     ],
     "themes": [
      "Motyw zmienisz w …"
@@ -771,7 +776,8 @@
      "Notatki na każdym urządzeniu"
     ]
    }
-  }
+  },
+  "listsFolder": "Listy"
  },
  "es": {
   "seed": {
@@ -850,7 +856,7 @@
    "ios": {
     "folders": [
      "Toca una carpeta para plegarla",
-     "Nueva carpeta con +"
+     "Nota sobre nota: una carpeta"
     ],
     "themes": [
      "Cambia el tema desde …"
@@ -900,7 +906,8 @@
      "Tus notas en todos tus dispositivos"
     ]
    }
-  }
+  },
+  "listsFolder": "Listas"
  },
  "it": {
   "seed": {
@@ -979,7 +986,7 @@
    "ios": {
     "folders": [
      "Tocca una cartella per chiuderla",
-     "Nuova cartella con +"
+     "Nota su nota: una cartella"
     ],
     "themes": [
      "Cambia tema da …"
@@ -1029,7 +1036,8 @@
      "Le tue note su ogni dispositivo"
     ]
    }
-  }
+  },
+  "listsFolder": "Liste"
  },
  "fr": {
   "seed": {
@@ -1108,7 +1116,7 @@
    "ios": {
     "folders": [
      "Touchez un dossier pour le replier",
-     "Nouveau dossier avec +"
+     "Note sur note : un dossier"
     ],
     "themes": [
      "Changez de thème via …"
@@ -1158,7 +1166,8 @@
      "Vos notes sur tous vos appareils"
     ]
    }
-  }
+  },
+  "listsFolder": "Listes"
  },
  "de": {
   "seed": {
@@ -1237,7 +1246,7 @@
    "ios": {
     "folders": [
      "Ordner antippen zum Zuklappen",
-     "Neuer Ordner mit +"
+     "Notiz auf Notiz: ein Ordner"
     ],
     "themes": [
      "Thema wählen über …"
@@ -1287,7 +1296,8 @@
      "Deine Notizen auf jedem Gerät"
     ]
    }
-  }
+  },
+  "listsFolder": "Listen"
  },
  "da": {
   "seed": {
@@ -1366,7 +1376,7 @@
    "ios": {
     "folders": [
      "Tryk på en mappe for at folde den",
-     "Ny mappe med +"
+     "Note på note: en mappe"
     ],
     "themes": [
      "Skift tema under …"
@@ -1416,7 +1426,8 @@
      "Dine noter på alle enheder"
     ]
    }
-  }
+  },
+  "listsFolder": "Lister"
  },
  "sv": {
   "seed": {
@@ -1495,7 +1506,7 @@
    "ios": {
     "folders": [
      "Tryck på en mapp för att fälla ihop",
-     "Ny mapp med +"
+     "Släpp på en annan: en mapp"
     ],
     "themes": [
      "Byt tema under …"
@@ -1545,7 +1556,8 @@
      "Dina anteckningar på alla enheter"
     ]
    }
-  }
+  },
+  "listsFolder": "Listor"
  },
  "nb": {
   "seed": {
@@ -1624,7 +1636,7 @@
    "ios": {
     "folders": [
      "Trykk på en mappe for å folde den",
-     "Ny mappe med +"
+     "Notat på notat: en mappe"
     ],
     "themes": [
      "Bytt tema under …"
@@ -1674,7 +1686,8 @@
      "Notatene dine på alle enheter"
     ]
    }
-  }
+  },
+  "listsFolder": "Lister"
  },
  "vi": {
   "seed": {
@@ -1753,7 +1766,7 @@
    "ios": {
     "folders": [
      "Chạm vào thư mục để thu gọn",
-     "Tạo thư mục mới bằng +"
+     "Thả ghi chú lên nhau: thư mục"
     ],
     "themes": [
      "Đổi giao diện ở …"
@@ -1803,7 +1816,8 @@
      "Ghi chú trên mọi thiết bị"
     ]
    }
-  }
+  },
+  "listsFolder": "Danh sách"
  },
  "hi": {
   "seed": {
@@ -1882,7 +1896,7 @@
    "ios": {
     "folders": [
      "फ़ोल्डर पर टैप करें, वह सिमट जाएगा",
-     "+ से नया फ़ोल्डर"
+     "नोट पर नोट छोड़ें, फ़ोल्डर बना"
     ],
     "themes": [
      "… से थीम बदलें"
@@ -1932,6 +1946,7 @@
      "आपके नोट हर डिवाइस पर"
     ]
    }
-  }
+  },
+  "listsFolder": "सूचियाँ"
  }
 }
