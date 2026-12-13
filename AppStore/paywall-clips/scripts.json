@@ -1,0 +1,1937 @@
+{
+ "en": {
+  "seed": {
+   "folders": [
+    "Novel",
+    "Ideas"
+   ],
+   "notes": [
+    {
+     "title": "Morning pages",
+     "text": "Woke before the alarm. The light was soft and grey, and for a moment there was nothing to do.\n\nCoffee in the garden. Write first. Think later.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Groceries",
+     "text": "- milk\n- bread\n- apples\n[x] call mom\n[ ] water the garden",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Reading list",
+     "text": "- Walden\n- Bird by Bird\n- Essays in Idleness\n- The Overstory",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Chapter one",
+     "text": "The house at the end of the road had no name, only a number painted over twice.\n\nMara found the key where her grandmother said it would be: under the third stone, cold and a little rusted, as if it had been waiting.\n\nInside, everything was quiet. Not empty. Quiet.\n\nThrough the kitchen window the garden had gone wild: roses over the fence, mint in the cracks of the path, a pear tree nobody had pruned in years.\n\nShe stood there a long time. Somewhere in that garden was the reason she had come.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Characters",
+     "text": "Mara: thirty-one, cartographer, maps places she has never been.\nIlan: the neighbour who waters plants that aren't his.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Small things",
+     "text": "- a clock that only shows the season\n- letters you can open in ten years\n- a garden planted by walking",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Poems",
+  "images": {
+   "title": "Colour study",
+   "line": "Warm light, slow afternoon."
+  },
+  "lists": {
+   "title": "Groceries",
+   "items": [
+    "milk",
+    "bread",
+    "apples"
+   ],
+   "tasks": [
+    "call mom",
+    "water the plants"
+   ]
+  },
+  "notes": [
+   "Letters",
+   "Recipes",
+   "Dreams",
+   "Travel"
+  ],
+  "next": "Whatever comes next is included.",
+  "sync": [
+   "Written on the Mac",
+   "read on the iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Tap a folder to fold it",
+     "New Folder from +"
+    ],
+    "themes": [
+     "Pick a theme from …"
+    ],
+    "images": [
+     "Paste a photo or a screenshot",
+     "It fits the page",
+     "Tap to see it full size"
+    ],
+    "notes": [
+     "As many notes as you like"
+    ],
+    "lists": [
+     "Type - for a list, [] for a task",
+     "Tap a box to tick it off"
+    ],
+    "next": [
+     "Every new feature is included"
+    ],
+    "sync": [
+     "Your notes on every device"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "New Folder from +",
+     "Right-click a note › Move to"
+    ],
+    "themes": [
+     "Pick a theme from …"
+    ],
+    "images": [
+     "Paste a photo or a screenshot",
+     "Click it to see it full size"
+    ],
+    "notes": [
+     "As many notes as you like"
+    ],
+    "lists": [
+     "Type - for a list, [] for a task",
+     "Click a box to tick it off"
+    ],
+    "next": [
+     "Every new feature is included"
+    ],
+    "sync": [
+     "Your notes on every device"
+    ]
+   }
+  }
+ },
+ "ja": {
+  "seed": {
+   "folders": [
+    "小説",
+    "アイデア"
+   ],
+   "notes": [
+    {
+     "title": "朝のページ",
+     "text": "目覚ましより先に目が覚めた。光はやわらかく灰色で、少しのあいだ、何もすることがなかった。\n\n庭でコーヒー。まず書く。考えるのはあと。",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "買い物",
+     "text": "- 牛乳\n- パン\n- りんご\n[x] 母に電話\n[ ] 庭の水やり",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "読みたい本",
+     "text": "- 徒然草\n- 雪国\n- 枕草子\n- 森の生活",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "第一章",
+     "text": "道の突き当たりの家には名前がなく、二度塗り直された番地だけがあった。\n\n鍵は祖母の言ったとおりの場所にあった。三つ目の石の下。冷たくて少し錆びていて、まるで待っていたみたいに。\n\n中は静かだった。空っぽではない。静かだった。\n\n台所の窓の向こうで、庭は荒れ放題だった。垣根を越えるバラ、小道の割れ目のミント、何年も剪定されていない梨の木。\n\n彼女は長いあいだそこに立っていた。ここへ来た理由は、あの庭のどこかにある。",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "登場人物",
+     "text": "マラ：三十一歳、地図職人。行ったことのない場所の地図を描く。\nイラン：自分のものではない植木に水をやる隣人。",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "小さなこと",
+     "text": "- 季節だけを指す時計\n- 十年後に開ける手紙\n- 歩くと育つ庭",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "詩",
+  "images": {
+   "title": "色の練習",
+   "line": "あたたかい光、ゆっくりした午後。"
+  },
+  "lists": {
+   "title": "買い物",
+   "items": [
+    "牛乳",
+    "パン",
+    "りんご"
+   ],
+   "tasks": [
+    "母に電話",
+    "植木に水やり"
+   ]
+  },
+  "notes": [
+   "手紙",
+   "レシピ",
+   "夢",
+   "旅"
+  ],
+  "next": "これから増える機能も、ぜんぶ入っています。",
+  "sync": [
+   "Macで書いて",
+   "iPhoneで読む。"
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "タップでフォルダを閉じる",
+     "＋でフォルダを作る"
+    ],
+    "themes": [
+     "テーマは … から"
+    ],
+    "images": [
+     "写真やスクショを貼り付け",
+     "ページの幅にぴったり",
+     "タップで大きく見る"
+    ],
+    "notes": [
+     "メモはいくつでも"
+    ],
+    "lists": [
+     "- でリスト、[] でタスク",
+     "タップでチェック"
+    ],
+    "next": [
+     "新しい機能もずっと使える"
+    ],
+    "sync": [
+     "どのデバイスでも同じメモ"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "＋でフォルダを作る",
+     "右クリック › 移動先 で整理"
+    ],
+    "themes": [
+     "テーマは … から"
+    ],
+    "images": [
+     "写真やスクショを貼り付け",
+     "クリックで大きく見る"
+    ],
+    "notes": [
+     "メモはいくつでも"
+    ],
+    "lists": [
+     "- でリスト、[] でタスク",
+     "クリックでチェック"
+    ],
+    "next": [
+     "新しい機能もずっと使える"
+    ],
+    "sync": [
+     "どのデバイスでも同じメモ"
+    ]
+   }
+  }
+ },
+ "zh-Hans": {
+  "seed": {
+   "folders": [
+    "小说",
+    "灵感"
+   ],
+   "notes": [
+    {
+     "title": "晨间随笔",
+     "text": "比闹钟醒得早。光线柔和而灰白，有那么一会儿，什么都不用做。\n\n在院子里喝咖啡。先写，再想。",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "购物清单",
+     "text": "- 牛奶\n- 面包\n- 苹果\n[x] 给妈妈打电话\n[ ] 给花园浇水",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "书单",
+     "text": "- 浮生六记\n- 边城\n- 呼兰河传\n- 瓦尔登湖",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "第一章",
+     "text": "路尽头的那座房子没有名字，只有一个刷过两遍的门牌号。\n\n钥匙就在外婆说的地方：第三块石头底下，冰凉，有点生锈，像是一直在等她。\n\n屋里很安静。不是空，是静。\n\n厨房窗外，院子早已荒了：玫瑰爬过篱笆，薄荷长在小路的裂缝里，一棵多年没人修剪的梨树。\n\n她在那儿站了很久。她来这里的理由，就在那片院子里的某个地方。",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "人物",
+     "text": "玛拉：三十一岁，制图师，画她从未去过的地方。\n伊兰：邻居，总给不属于他的植物浇水。",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "小念头",
+     "text": "- 只显示季节的钟\n- 十年后才能拆的信\n- 走着走着就种出来的花园",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "诗",
+  "images": {
+   "title": "色彩练习",
+   "line": "暖光，慢悠悠的下午。"
+  },
+  "lists": {
+   "title": "购物清单",
+   "items": [
+    "牛奶",
+    "面包",
+    "苹果"
+   ],
+   "tasks": [
+    "给妈妈打电话",
+    "给花浇水"
+   ]
+  },
+  "notes": [
+   "信",
+   "菜谱",
+   "梦",
+   "旅行"
+  ],
+  "next": "以后的新功能，也都包含在内。",
+  "sync": [
+   "在 Mac 上写",
+   "在 iPhone 上读。"
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "轻点文件夹就能收起",
+     "用 + 新建文件夹"
+    ],
+    "themes": [
+     "在 … 里换主题"
+    ],
+    "images": [
+     "粘贴照片或截图",
+     "自动适应页面宽度",
+     "轻点查看大图"
+    ],
+    "notes": [
+     "想记多少就记多少"
+    ],
+    "lists": [
+     "输入 - 列清单，[] 记待办",
+     "轻点勾掉"
+    ],
+    "next": [
+     "以后的新功能都有"
+    ],
+    "sync": [
+     "每台设备都能看到"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "用 + 新建文件夹",
+     "右键 › 移到，整理笔记"
+    ],
+    "themes": [
+     "在 … 里换主题"
+    ],
+    "images": [
+     "粘贴照片或截图",
+     "点按查看大图"
+    ],
+    "notes": [
+     "想记多少就记多少"
+    ],
+    "lists": [
+     "输入 - 列清单，[] 记待办",
+     "点按勾掉"
+    ],
+    "next": [
+     "以后的新功能都有"
+    ],
+    "sync": [
+     "每台设备都能看到"
+    ]
+   }
+  }
+ },
+ "ru": {
+  "seed": {
+   "folders": [
+    "Роман",
+    "Идеи"
+   ],
+   "notes": [
+    {
+     "title": "Утренние страницы",
+     "text": "Проснулась раньше будильника. Свет был мягкий и серый, и на минуту было совсем нечего делать.\n\nКофе в саду. Сначала писать. Думать потом.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Покупки",
+     "text": "- молоко\n- хлеб\n- яблоки\n[x] позвонить маме\n[ ] полить сад",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Что почитать",
+     "text": "- Обломов\n- Дама с собачкой\n- Мастер и Маргарита\n- Уолден",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Глава первая",
+     "text": "У дома в конце дороги не было имени — только номер, дважды закрашенный.\n\nКлюч лежал там, где говорила бабушка: под третьим камнем, холодный и чуть ржавый, будто ждал.\n\nВнутри было тихо. Не пусто. Тихо.\n\nЗа кухонным окном сад совсем одичал: розы через забор, мята в трещинах дорожки, груша, которую много лет никто не обрезал.\n\nОна долго стояла там. Где-то в этом саду была причина, по которой она приехала.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Персонажи",
+     "text": "Мара: тридцать один, картограф, рисует места, где никогда не была.\nИлан: сосед, который поливает чужие цветы.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Мелочи",
+     "text": "- часы, которые показывают только время года\n- письма, которые откроют через десять лет\n- сад, который сажают шагами",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Стихи",
+  "images": {
+   "title": "Этюд в цвете",
+   "line": "Тёплый свет, неспешный день."
+  },
+  "lists": {
+   "title": "Покупки",
+   "items": [
+    "молоко",
+    "хлеб",
+    "яблоки"
+   ],
+   "tasks": [
+    "позвонить маме",
+    "полить цветы"
+   ]
+  },
+  "notes": [
+   "Письма",
+   "Рецепты",
+   "Сны",
+   "Поездки"
+  ],
+  "next": "Всё, что появится дальше, — уже ваше.",
+  "sync": [
+   "Написано на Mac,",
+   "прочитано на iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Папка сворачивается касанием",
+     "Новая папка — кнопкой +"
+    ],
+    "themes": [
+     "Тема — в меню …"
+    ],
+    "images": [
+     "Вставьте фото или скриншот",
+     "Картинка встаёт по ширине",
+     "Коснитесь — откроется целиком"
+    ],
+    "notes": [
+     "Заметок — сколько угодно"
+    ],
+    "lists": [
+     "- начинает список, [] — задачу",
+     "Коснитесь квадрата — готово"
+    ],
+    "next": [
+     "Все будущие функции — тоже"
+    ],
+    "sync": [
+     "Заметки на всех устройствах"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Новая папка — кнопкой +",
+     "Правый клик › Переместить в"
+    ],
+    "themes": [
+     "Тема — в меню …"
+    ],
+    "images": [
+     "Вставьте фото или скриншот",
+     "Клик — откроется целиком"
+    ],
+    "notes": [
+     "Заметок — сколько угодно"
+    ],
+    "lists": [
+     "- начинает список, [] — задачу",
+     "Клик по квадрату — готово"
+    ],
+    "next": [
+     "Все будущие функции — тоже"
+    ],
+    "sync": [
+     "Заметки на всех устройствах"
+    ]
+   }
+  }
+ },
+ "uk": {
+  "seed": {
+   "folders": [
+    "Роман",
+    "Ідеї"
+   ],
+   "notes": [
+    {
+     "title": "Ранкові сторінки",
+     "text": "Прокинулася раніше за будильник. Світло було м’яке й сіре, і на хвилину не було чого робити.\n\nКава в саду. Спершу писати. Думати потім.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Покупки",
+     "text": "- молоко\n- хліб\n- яблука\n[x] подзвонити мамі\n[ ] полити сад",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Що почитати",
+     "text": "- Тіні забутих предків\n- Intermezzo\n- Місто\n- Волден",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Розділ перший",
+     "text": "Будинок у кінці дороги не мав імені — лише номер, двічі замальований.\n\nКлюч лежав там, де казала бабуся: під третім каменем, холодний і трохи іржавий, ніби чекав.\n\nУсередині було тихо. Не порожньо. Тихо.\n\nЗа кухонним вікном сад геть здичавів: троянди через паркан, м’ята в щілинах доріжки, груша, яку роками ніхто не обрізав.\n\nВона довго там стояла. Десь у цьому саду була причина, з якої вона приїхала.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Персонажі",
+     "text": "Мара: тридцять один, картографиня, малює місця, де ніколи не була.\nІлан: сусід, що поливає чужі квіти.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Дрібниці",
+     "text": "- годинник, що показує лише пору року\n- листи, які відкриють за десять років\n- сад, який садять кроками",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Вірші",
+  "images": {
+   "title": "Етюд у кольорі",
+   "line": "Тепле світло, повільний день."
+  },
+  "lists": {
+   "title": "Покупки",
+   "items": [
+    "молоко",
+    "хліб",
+    "яблука"
+   ],
+   "tasks": [
+    "подзвонити мамі",
+    "полити квіти"
+   ]
+  },
+  "notes": [
+   "Листи",
+   "Рецепти",
+   "Сни",
+   "Подорожі"
+  ],
+  "next": "Усе, що з’явиться далі, — вже ваше.",
+  "sync": [
+   "Написано на Mac,",
+   "прочитано на iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Папка згортається дотиком",
+     "Нова папка — кнопкою +"
+    ],
+    "themes": [
+     "Тема — в меню …"
+    ],
+    "images": [
+     "Вставте фото або знімок екрана",
+     "Зображення стає по ширині",
+     "Торкніться — відкриється повністю"
+    ],
+    "notes": [
+     "Нотаток — скільки завгодно"
+    ],
+    "lists": [
+     "- починає список, [] — завдання",
+     "Торкніться квадрата — готово"
+    ],
+    "next": [
+     "Усі майбутні функції — теж"
+    ],
+    "sync": [
+     "Нотатки на всіх пристроях"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Нова папка — кнопкою +",
+     "Правий клік › Перемістити до"
+    ],
+    "themes": [
+     "Тема — в меню …"
+    ],
+    "images": [
+     "Вставте фото або знімок екрана",
+     "Клік — відкриється повністю"
+    ],
+    "notes": [
+     "Нотаток — скільки завгодно"
+    ],
+    "lists": [
+     "- починає список, [] — завдання",
+     "Клік по квадрату — готово"
+    ],
+    "next": [
+     "Усі майбутні функції — теж"
+    ],
+    "sync": [
+     "Нотатки на всіх пристроях"
+    ]
+   }
+  }
+ },
+ "pl": {
+  "seed": {
+   "folders": [
+    "Powieść",
+    "Pomysły"
+   ],
+   "notes": [
+    {
+     "title": "Poranne strony",
+     "text": "Obudziłam się przed budzikiem. Światło było miękkie i szare, i przez chwilę nie było nic do zrobienia.\n\nKawa w ogrodzie. Najpierw pisać. Myśleć później.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Zakupy",
+     "text": "- mleko\n- chleb\n- jabłka\n[x] zadzwonić do mamy\n[ ] podlać ogród",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Do przeczytania",
+     "text": "- Lalka\n- Bieguni\n- Solaris\n- Walden",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Rozdział pierwszy",
+     "text": "Dom na końcu drogi nie miał nazwy, tylko numer dwa razy zamalowany.\n\nKlucz leżał tam, gdzie mówiła babcia: pod trzecim kamieniem, zimny i trochę zardzewiały, jakby czekał.\n\nW środku było cicho. Nie pusto. Cicho.\n\nZa kuchennym oknem ogród całkiem zdziczał: róże przez płot, mięta w szczelinach ścieżki, grusza, której od lat nikt nie przycinał.\n\nStała tam długo. Gdzieś w tym ogrodzie był powód, dla którego przyjechała.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Postacie",
+     "text": "Mara: trzydzieści jeden lat, kartografka, rysuje miejsca, w których nigdy nie była.\nIlan: sąsiad, który podlewa nie swoje kwiaty.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Drobiazgi",
+     "text": "- zegar, który pokazuje tylko porę roku\n- listy do otwarcia za dziesięć lat\n- ogród sadzony krokami",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Wiersze",
+  "images": {
+   "title": "Studium koloru",
+   "line": "Ciepłe światło, leniwe popołudnie."
+  },
+  "lists": {
+   "title": "Zakupy",
+   "items": [
+    "mleko",
+    "chleb",
+    "jabłka"
+   ],
+   "tasks": [
+    "zadzwonić do mamy",
+    "podlać kwiaty"
+   ]
+  },
+  "notes": [
+   "Listy",
+   "Przepisy",
+   "Sny",
+   "Podróże"
+  ],
+  "next": "Wszystko, co dojdzie, już jest Twoje.",
+  "sync": [
+   "Napisane na Macu,",
+   "czytane na iPhonie."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Stuknij folder, by go zwinąć",
+     "Nowy folder pod +"
+    ],
+    "themes": [
+     "Motyw zmienisz w …"
+    ],
+    "images": [
+     "Wklej zdjęcie lub zrzut ekranu",
+     "Dopasuje się do strony",
+     "Stuknij, by powiększyć"
+    ],
+    "notes": [
+     "Notatek bez limitu"
+    ],
+    "lists": [
+     "- zaczyna listę, [] zadanie",
+     "Stuknij pole i gotowe"
+    ],
+    "next": [
+     "Każda nowa funkcja w cenie"
+    ],
+    "sync": [
+     "Notatki na każdym urządzeniu"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Nowy folder pod +",
+     "Prawy klik › Przenieś do"
+    ],
+    "themes": [
+     "Motyw zmienisz w …"
+    ],
+    "images": [
+     "Wklej zdjęcie lub zrzut ekranu",
+     "Kliknij, by powiększyć"
+    ],
+    "notes": [
+     "Notatek bez limitu"
+    ],
+    "lists": [
+     "- zaczyna listę, [] zadanie",
+     "Kliknij pole i gotowe"
+    ],
+    "next": [
+     "Każda nowa funkcja w cenie"
+    ],
+    "sync": [
+     "Notatki na każdym urządzeniu"
+    ]
+   }
+  }
+ },
+ "es": {
+  "seed": {
+   "folders": [
+    "Novela",
+    "Ideas"
+   ],
+   "notes": [
+    {
+     "title": "Páginas matutinas",
+     "text": "Me desperté antes que la alarma. La luz era suave y gris, y por un momento no había nada que hacer.\n\nCafé en el jardín. Primero escribir. Pensar después.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Compra",
+     "text": "- leche\n- pan\n- manzanas\n[x] llamar a mamá\n[ ] regar el jardín",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Para leer",
+     "text": "- Pedro Páramo\n- Rayuela\n- Cien años de soledad\n- Walden",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Capítulo uno",
+     "text": "La casa al final del camino no tenía nombre, solo un número pintado encima dos veces.\n\nMara encontró la llave donde su abuela le dijo: bajo la tercera piedra, fría y algo oxidada, como si la hubiera estado esperando.\n\nDentro, todo estaba en calma. No vacío. En calma.\n\nPor la ventana de la cocina, el jardín se había vuelto salvaje: rosas sobre la valla, menta en las grietas del camino, un peral que nadie había podado en años.\n\nSe quedó allí mucho rato. En algún lugar de ese jardín estaba la razón por la que había venido.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Personajes",
+     "text": "Mara: treinta y un años, cartógrafa, dibuja lugares donde nunca ha estado.\nIlan: el vecino que riega plantas que no son suyas.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Pequeñas cosas",
+     "text": "- un reloj que solo marca la estación\n- cartas para abrir dentro de diez años\n- un jardín que se planta caminando",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Poemas",
+  "images": {
+   "title": "Estudio de color",
+   "line": "Luz cálida, tarde lenta."
+  },
+  "lists": {
+   "title": "Compra",
+   "items": [
+    "leche",
+    "pan",
+    "manzanas"
+   ],
+   "tasks": [
+    "llamar a mamá",
+    "regar las plantas"
+   ]
+  },
+  "notes": [
+   "Cartas",
+   "Recetas",
+   "Sueños",
+   "Viajes"
+  ],
+  "next": "Todo lo que llegue después ya es tuyo.",
+  "sync": [
+   "Escrito en el Mac,",
+   "leído en el iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Toca una carpeta para plegarla",
+     "Nueva carpeta con +"
+    ],
+    "themes": [
+     "Cambia el tema desde …"
+    ],
+    "images": [
+     "Pega una foto o una captura",
+     "Se ajusta a la página",
+     "Tócala para verla en grande"
+    ],
+    "notes": [
+     "Todas las notas que quieras"
+    ],
+    "lists": [
+     "- crea una lista, [] una tarea",
+     "Toca la casilla y listo"
+    ],
+    "next": [
+     "Lo que venga, también incluido"
+    ],
+    "sync": [
+     "Tus notas en todos tus dispositivos"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Nueva carpeta con +",
+     "Clic derecho › Mover a"
+    ],
+    "themes": [
+     "Cambia el tema desde …"
+    ],
+    "images": [
+     "Pega una foto o una captura",
+     "Haz clic para verla en grande"
+    ],
+    "notes": [
+     "Todas las notas que quieras"
+    ],
+    "lists": [
+     "- crea una lista, [] una tarea",
+     "Haz clic en la casilla y listo"
+    ],
+    "next": [
+     "Lo que venga, también incluido"
+    ],
+    "sync": [
+     "Tus notas en todos tus dispositivos"
+    ]
+   }
+  }
+ },
+ "it": {
+  "seed": {
+   "folders": [
+    "Romanzo",
+    "Idee"
+   ],
+   "notes": [
+    {
+     "title": "Pagine del mattino",
+     "text": "Sveglia prima della sveglia. La luce era morbida e grigia, e per un attimo non c’era niente da fare.\n\nCaffè in giardino. Prima scrivere. Pensare dopo.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Spesa",
+     "text": "- latte\n- pane\n- mele\n[x] chiamare la mamma\n[ ] annaffiare l’orto",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Da leggere",
+     "text": "- Il barone rampante\n- Lessico famigliare\n- Le città invisibili\n- Walden",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Capitolo uno",
+     "text": "La casa in fondo alla strada non aveva un nome, solo un numero ridipinto due volte.\n\nMara trovò la chiave dove la nonna le aveva detto: sotto la terza pietra, fredda e un po’ arrugginita, come se l’aspettasse.\n\nDentro, tutto era quieto. Non vuoto. Quieto.\n\nDalla finestra della cucina il giardino era inselvatichito: rose oltre la siepe, menta nelle crepe del vialetto, un pero che nessuno potava da anni.\n\nRimase lì a lungo. Da qualche parte in quel giardino c’era il motivo per cui era venuta.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Personaggi",
+     "text": "Mara: trentun anni, cartografa, disegna luoghi dove non è mai stata.\nIlan: il vicino che annaffia piante non sue.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Piccole cose",
+     "text": "- un orologio che segna solo la stagione\n- lettere da aprire tra dieci anni\n- un giardino piantato camminando",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Poesie",
+  "images": {
+   "title": "Studio di colore",
+   "line": "Luce calda, pomeriggio lento."
+  },
+  "lists": {
+   "title": "Spesa",
+   "items": [
+    "latte",
+    "pane",
+    "mele"
+   ],
+   "tasks": [
+    "chiamare la mamma",
+    "annaffiare le piante"
+   ]
+  },
+  "notes": [
+   "Lettere",
+   "Ricette",
+   "Sogni",
+   "Viaggi"
+  ],
+  "next": "Tutto quello che arriverà è già incluso.",
+  "sync": [
+   "Scritto sul Mac,",
+   "letto sull’iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Tocca una cartella per chiuderla",
+     "Nuova cartella con +"
+    ],
+    "themes": [
+     "Cambia tema da …"
+    ],
+    "images": [
+     "Incolla una foto o uno screenshot",
+     "Si adatta alla pagina",
+     "Toccala per ingrandirla"
+    ],
+    "notes": [
+     "Tutte le note che vuoi"
+    ],
+    "lists": [
+     "- per un elenco, [] per un’attività",
+     "Tocca la casella ed è fatta"
+    ],
+    "next": [
+     "Ogni novità è inclusa"
+    ],
+    "sync": [
+     "Le tue note su ogni dispositivo"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Nuova cartella con +",
+     "Clic destro › Sposta in"
+    ],
+    "themes": [
+     "Cambia tema da …"
+    ],
+    "images": [
+     "Incolla una foto o uno screenshot",
+     "Fai clic per ingrandirla"
+    ],
+    "notes": [
+     "Tutte le note che vuoi"
+    ],
+    "lists": [
+     "- per un elenco, [] per un’attività",
+     "Fai clic sulla casella ed è fatta"
+    ],
+    "next": [
+     "Ogni novità è inclusa"
+    ],
+    "sync": [
+     "Le tue note su ogni dispositivo"
+    ]
+   }
+  }
+ },
+ "fr": {
+  "seed": {
+   "folders": [
+    "Roman",
+    "Idées"
+   ],
+   "notes": [
+    {
+     "title": "Pages du matin",
+     "text": "Réveillée avant le réveil. La lumière était douce et grise, et pendant un instant il n’y avait rien à faire.\n\nCafé au jardin. D’abord écrire. Réfléchir ensuite.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Courses",
+     "text": "- lait\n- pain\n- pommes\n[x] appeler maman\n[ ] arroser le jardin",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "À lire",
+     "text": "- L’Étranger\n- La Promesse de l’aube\n- Le Petit Prince\n- Walden",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Chapitre un",
+     "text": "La maison au bout du chemin n’avait pas de nom, juste un numéro repeint deux fois.\n\nMara trouva la clé là où sa grand-mère l’avait dit : sous la troisième pierre, froide et un peu rouillée, comme si elle attendait.\n\nÀ l’intérieur, tout était calme. Pas vide. Calme.\n\nPar la fenêtre de la cuisine, le jardin était redevenu sauvage : des roses par-dessus la clôture, de la menthe dans les fissures de l’allée, un poirier que personne n’avait taillé depuis des années.\n\nElle resta là longtemps. Quelque part dans ce jardin se trouvait la raison de sa venue.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Personnages",
+     "text": "Mara : trente et un ans, cartographe, dessine des lieux où elle n’est jamais allée.\nIlan : le voisin qui arrose des plantes qui ne sont pas les siennes.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Petites choses",
+     "text": "- une horloge qui n’indique que la saison\n- des lettres à ouvrir dans dix ans\n- un jardin qu’on plante en marchant",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Poèmes",
+  "images": {
+   "title": "Étude de couleur",
+   "line": "Lumière chaude, après-midi lent."
+  },
+  "lists": {
+   "title": "Courses",
+   "items": [
+    "lait",
+    "pain",
+    "pommes"
+   ],
+   "tasks": [
+    "appeler maman",
+    "arroser les plantes"
+   ]
+  },
+  "notes": [
+   "Lettres",
+   "Recettes",
+   "Rêves",
+   "Voyages"
+  ],
+  "next": "Tout ce qui viendra est déjà compris.",
+  "sync": [
+   "Écrit sur le Mac,",
+   "lu sur l’iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Touchez un dossier pour le replier",
+     "Nouveau dossier avec +"
+    ],
+    "themes": [
+     "Changez de thème via …"
+    ],
+    "images": [
+     "Collez une photo ou une capture",
+     "Elle s’adapte à la page",
+     "Touchez-la pour l’agrandir"
+    ],
+    "notes": [
+     "Autant de notes que vous voulez"
+    ],
+    "lists": [
+     "- pour une liste, [] pour une tâche",
+     "Touchez la case, c’est fait"
+    ],
+    "next": [
+     "Chaque nouveauté est incluse"
+    ],
+    "sync": [
+     "Vos notes sur tous vos appareils"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Nouveau dossier avec +",
+     "Clic droit › Déplacer vers"
+    ],
+    "themes": [
+     "Changez de thème via …"
+    ],
+    "images": [
+     "Collez une photo ou une capture",
+     "Cliquez pour l’agrandir"
+    ],
+    "notes": [
+     "Autant de notes que vous voulez"
+    ],
+    "lists": [
+     "- pour une liste, [] pour une tâche",
+     "Cliquez sur la case, c’est fait"
+    ],
+    "next": [
+     "Chaque nouveauté est incluse"
+    ],
+    "sync": [
+     "Vos notes sur tous vos appareils"
+    ]
+   }
+  }
+ },
+ "de": {
+  "seed": {
+   "folders": [
+    "Roman",
+    "Ideen"
+   ],
+   "notes": [
+    {
+     "title": "Morgenseiten",
+     "text": "Vor dem Wecker aufgewacht. Das Licht war weich und grau, und für einen Moment gab es nichts zu tun.\n\nKaffee im Garten. Erst schreiben. Dann denken.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Einkaufen",
+     "text": "- Milch\n- Brot\n- Äpfel\n[x] Mama anrufen\n[ ] Garten gießen",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Leseliste",
+     "text": "- Momo\n- Der Steppenwolf\n- Die Verwandlung\n- Walden",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Kapitel eins",
+     "text": "Das Haus am Ende der Straße hatte keinen Namen, nur eine Nummer, zweimal übermalt.\n\nMara fand den Schlüssel dort, wo die Großmutter gesagt hatte: unter dem dritten Stein, kalt und etwas rostig, als hätte er gewartet.\n\nDrinnen war alles still. Nicht leer. Still.\n\nVor dem Küchenfenster war der Garten verwildert: Rosen über dem Zaun, Minze in den Ritzen des Wegs, ein Birnbaum, den seit Jahren niemand geschnitten hatte.\n\nSie stand lange da. Irgendwo in diesem Garten lag der Grund, warum sie gekommen war.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Figuren",
+     "text": "Mara: einunddreißig, Kartografin, zeichnet Orte, an denen sie nie war.\nIlan: der Nachbar, der Pflanzen gießt, die nicht ihm gehören.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Kleinigkeiten",
+     "text": "- eine Uhr, die nur die Jahreszeit zeigt\n- Briefe, die man in zehn Jahren öffnet\n- ein Garten, den man im Gehen pflanzt",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Gedichte",
+  "images": {
+   "title": "Farbstudie",
+   "line": "Warmes Licht, langsamer Nachmittag."
+  },
+  "lists": {
+   "title": "Einkaufen",
+   "items": [
+    "Milch",
+    "Brot",
+    "Äpfel"
+   ],
+   "tasks": [
+    "Mama anrufen",
+    "Blumen gießen"
+   ]
+  },
+  "notes": [
+   "Briefe",
+   "Rezepte",
+   "Träume",
+   "Reisen"
+  ],
+  "next": "Alles, was noch kommt, ist schon dabei.",
+  "sync": [
+   "Auf dem Mac geschrieben,",
+   "auf dem iPhone gelesen."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Ordner antippen zum Zuklappen",
+     "Neuer Ordner mit +"
+    ],
+    "themes": [
+     "Thema wählen über …"
+    ],
+    "images": [
+     "Foto oder Screenshot einfügen",
+     "Passt sich der Seite an",
+     "Antippen für volle Größe"
+    ],
+    "notes": [
+     "So viele Notizen, wie du willst"
+    ],
+    "lists": [
+     "- für Listen, [] für Aufgaben",
+     "Kästchen antippen, erledigt"
+    ],
+    "next": [
+     "Jede neue Funktion inklusive"
+    ],
+    "sync": [
+     "Deine Notizen auf jedem Gerät"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Neuer Ordner mit +",
+     "Rechtsklick › Verschieben nach"
+    ],
+    "themes": [
+     "Thema wählen über …"
+    ],
+    "images": [
+     "Foto oder Screenshot einfügen",
+     "Klicken für volle Größe"
+    ],
+    "notes": [
+     "So viele Notizen, wie du willst"
+    ],
+    "lists": [
+     "- für Listen, [] für Aufgaben",
+     "Kästchen anklicken, erledigt"
+    ],
+    "next": [
+     "Jede neue Funktion inklusive"
+    ],
+    "sync": [
+     "Deine Notizen auf jedem Gerät"
+    ]
+   }
+  }
+ },
+ "da": {
+  "seed": {
+   "folders": [
+    "Roman",
+    "Idéer"
+   ],
+   "notes": [
+    {
+     "title": "Morgensider",
+     "text": "Vågnede før vækkeuret. Lyset var blødt og gråt, og et øjeblik var der intet at gøre.\n\nKaffe i haven. Skriv først. Tænk bagefter.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Indkøb",
+     "text": "- mælk\n- rugbrød\n- æbler\n[x] ring til mor\n[ ] vand haven",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Læseliste",
+     "text": "- Hærværk\n- Kongens Fald\n- Den grimme ælling\n- Walden",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Kapitel et",
+     "text": "Huset for enden af vejen havde intet navn, kun et nummer, der var malet over to gange.\n\nMara fandt nøglen, hvor hendes mormor havde sagt: under den tredje sten, kold og lidt rusten, som om den havde ventet.\n\nIndenfor var alt stille. Ikke tomt. Stille.\n\nGennem køkkenvinduet var haven groet vild: roser over hegnet, mynte i revnerne på stien, et pæretræ, som ingen havde beskåret i årevis.\n\nHun stod der længe. Et sted i den have var grunden til, at hun var kommet.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Personer",
+     "text": "Mara: enogtredive, kartograf, tegner steder, hun aldrig har været.\nIlan: naboen, der vander planter, som ikke er hans.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Små ting",
+     "text": "- et ur, der kun viser årstiden\n- breve, man kan åbne om ti år\n- en have, man planter ved at gå",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Digte",
+  "images": {
+   "title": "Farvestudie",
+   "line": "Varmt lys, langsom eftermiddag."
+  },
+  "lists": {
+   "title": "Indkøb",
+   "items": [
+    "mælk",
+    "rugbrød",
+    "æbler"
+   ],
+   "tasks": [
+    "ring til mor",
+    "vand blomsterne"
+   ]
+  },
+  "notes": [
+   "Breve",
+   "Opskrifter",
+   "Drømme",
+   "Rejser"
+  ],
+  "next": "Alt, hvad der kommer, er med.",
+  "sync": [
+   "Skrevet på Mac,",
+   "læst på iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Tryk på en mappe for at folde den",
+     "Ny mappe med +"
+    ],
+    "themes": [
+     "Skift tema under …"
+    ],
+    "images": [
+     "Indsæt et foto eller skærmbillede",
+     "Det passer til siden",
+     "Tryk for at se det stort"
+    ],
+    "notes": [
+     "Så mange noter, du vil"
+    ],
+    "lists": [
+     "- giver en liste, [] en opgave",
+     "Tryk på boksen, så er det klaret"
+    ],
+    "next": [
+     "Alle nye funktioner er med"
+    ],
+    "sync": [
+     "Dine noter på alle enheder"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Ny mappe med +",
+     "Højreklik › Flyt til"
+    ],
+    "themes": [
+     "Skift tema under …"
+    ],
+    "images": [
+     "Indsæt et foto eller skærmbillede",
+     "Klik for at se det stort"
+    ],
+    "notes": [
+     "Så mange noter, du vil"
+    ],
+    "lists": [
+     "- giver en liste, [] en opgave",
+     "Klik på boksen, så er det klaret"
+    ],
+    "next": [
+     "Alle nye funktioner er med"
+    ],
+    "sync": [
+     "Dine noter på alle enheder"
+    ]
+   }
+  }
+ },
+ "sv": {
+  "seed": {
+   "folders": [
+    "Roman",
+    "Idéer"
+   ],
+   "notes": [
+    {
+     "title": "Morgonsidor",
+     "text": "Vaknade före väckarklockan. Ljuset var mjukt och grått, och en stund fanns det inget att göra.\n\nKaffe i trädgården. Skriv först. Tänk sen.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Handla",
+     "text": "- mjölk\n- bröd\n- äpplen\n[x] ring mamma\n[ ] vattna trädgården",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Att läsa",
+     "text": "- Doktor Glas\n- Utvandrarna\n- Mumintrollen\n- Walden",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Kapitel ett",
+     "text": "Huset vid vägens slut hade inget namn, bara ett nummer som målats över två gånger.\n\nMara hittade nyckeln där mormor hade sagt: under den tredje stenen, kall och lite rostig, som om den hade väntat.\n\nInne var allt stilla. Inte tomt. Stilla.\n\nGenom köksfönstret hade trädgården förvildats: rosor över staketet, mynta i gångens sprickor, ett päronträd som ingen beskurit på flera år.\n\nHon stod där länge. Någonstans i den trädgården fanns anledningen till att hon hade kommit.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Karaktärer",
+     "text": "Mara: trettioett, kartograf, ritar platser hon aldrig varit på.\nIlan: grannen som vattnar växter som inte är hans.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Små saker",
+     "text": "- en klocka som bara visar årstiden\n- brev att öppna om tio år\n- en trädgård man planterar genom att gå",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Dikter",
+  "images": {
+   "title": "Färgstudie",
+   "line": "Varmt ljus, långsam eftermiddag."
+  },
+  "lists": {
+   "title": "Handla",
+   "items": [
+    "mjölk",
+    "bröd",
+    "äpplen"
+   ],
+   "tasks": [
+    "ring mamma",
+    "vattna blommorna"
+   ]
+  },
+  "notes": [
+   "Brev",
+   "Recept",
+   "Drömmar",
+   "Resor"
+  ],
+  "next": "Allt som kommer ingår redan.",
+  "sync": [
+   "Skrivet på Mac,",
+   "läst på iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Tryck på en mapp för att fälla ihop",
+     "Ny mapp med +"
+    ],
+    "themes": [
+     "Byt tema under …"
+    ],
+    "images": [
+     "Klistra in ett foto eller en skärmdump",
+     "Den anpassas till sidan",
+     "Tryck för att se den stor"
+    ],
+    "notes": [
+     "Hur många anteckningar som helst"
+    ],
+    "lists": [
+     "- ger en lista, [] en uppgift",
+     "Tryck i rutan, klart"
+    ],
+    "next": [
+     "Alla nya funktioner ingår"
+    ],
+    "sync": [
+     "Dina anteckningar på alla enheter"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Ny mapp med +",
+     "Högerklicka › Flytta till"
+    ],
+    "themes": [
+     "Byt tema under …"
+    ],
+    "images": [
+     "Klistra in ett foto eller en skärmdump",
+     "Klicka för att se den stor"
+    ],
+    "notes": [
+     "Hur många anteckningar som helst"
+    ],
+    "lists": [
+     "- ger en lista, [] en uppgift",
+     "Klicka i rutan, klart"
+    ],
+    "next": [
+     "Alla nya funktioner ingår"
+    ],
+    "sync": [
+     "Dina anteckningar på alla enheter"
+    ]
+   }
+  }
+ },
+ "nb": {
+  "seed": {
+   "folders": [
+    "Roman",
+    "Ideer"
+   ],
+   "notes": [
+    {
+     "title": "Morgensider",
+     "text": "Våknet før vekkerklokka. Lyset var mykt og grått, og et øyeblikk var det ingenting å gjøre.\n\nKaffe i hagen. Skriv først. Tenk etterpå.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Handleliste",
+     "text": "- melk\n- brød\n- epler\n[x] ring mamma\n[ ] vanne hagen",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Leseliste",
+     "text": "- Sult\n- Is-slottet\n- Sofies verden\n- Walden",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Kapittel én",
+     "text": "Huset ved enden av veien hadde ikke noe navn, bare et nummer som var malt over to ganger.\n\nMara fant nøkkelen der bestemor hadde sagt: under den tredje steinen, kald og litt rusten, som om den hadde ventet.\n\nInne var alt stille. Ikke tomt. Stille.\n\nGjennom kjøkkenvinduet hadde hagen grodd vill: roser over gjerdet, mynte i sprekkene i stien, et pæretre ingen hadde beskåret på årevis.\n\nHun ble stående lenge. Et sted i den hagen lå grunnen til at hun hadde kommet.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Personer",
+     "text": "Mara: trettien, kartograf, tegner steder hun aldri har vært.\nIlan: naboen som vanner planter som ikke er hans.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Små ting",
+     "text": "- en klokke som bare viser årstiden\n- brev som kan åpnes om ti år\n- en hage man planter ved å gå",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Dikt",
+  "images": {
+   "title": "Fargestudie",
+   "line": "Varmt lys, langsom ettermiddag."
+  },
+  "lists": {
+   "title": "Handleliste",
+   "items": [
+    "melk",
+    "brød",
+    "epler"
+   ],
+   "tasks": [
+    "ring mamma",
+    "vanne blomstene"
+   ]
+  },
+  "notes": [
+   "Brev",
+   "Oppskrifter",
+   "Drømmer",
+   "Reiser"
+  ],
+  "next": "Alt som kommer, er allerede med.",
+  "sync": [
+   "Skrevet på Mac,",
+   "lest på iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Trykk på en mappe for å folde den",
+     "Ny mappe med +"
+    ],
+    "themes": [
+     "Bytt tema under …"
+    ],
+    "images": [
+     "Lim inn et bilde eller en skjermdump",
+     "Det tilpasser seg siden",
+     "Trykk for å se det stort"
+    ],
+    "notes": [
+     "Så mange notater du vil"
+    ],
+    "lists": [
+     "- gir en liste, [] en oppgave",
+     "Trykk i boksen, ferdig"
+    ],
+    "next": [
+     "Alle nye funksjoner er med"
+    ],
+    "sync": [
+     "Notatene dine på alle enheter"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Ny mappe med +",
+     "Høyreklikk › Flytt til"
+    ],
+    "themes": [
+     "Bytt tema under …"
+    ],
+    "images": [
+     "Lim inn et bilde eller en skjermdump",
+     "Klikk for å se det stort"
+    ],
+    "notes": [
+     "Så mange notater du vil"
+    ],
+    "lists": [
+     "- gir en liste, [] en oppgave",
+     "Klikk i boksen, ferdig"
+    ],
+    "next": [
+     "Alle nye funksjoner er med"
+    ],
+    "sync": [
+     "Notatene dine på alle enheter"
+    ]
+   }
+  }
+ },
+ "vi": {
+  "seed": {
+   "folders": [
+    "Tiểu thuyết",
+    "Ý tưởng"
+   ],
+   "notes": [
+    {
+     "title": "Trang buổi sáng",
+     "text": "Thức dậy trước chuông báo. Ánh sáng dịu và xám, và trong một lúc chẳng có gì phải làm.\n\nCà phê ngoài vườn. Viết trước. Nghĩ sau.",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "Đi chợ",
+     "text": "- sữa\n- bánh mì\n- táo\n[x] gọi cho mẹ\n[ ] tưới vườn",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "Sách muốn đọc",
+     "text": "- Dế Mèn phiêu lưu ký\n- Số đỏ\n- Nỗi buồn chiến tranh\n- Walden",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "Chương một",
+     "text": "Ngôi nhà cuối con đường không có tên, chỉ có một con số bị sơn đè hai lần.\n\nMara tìm thấy chìa khóa đúng chỗ bà dặn: dưới hòn đá thứ ba, lạnh và hơi gỉ, như thể nó vẫn đang chờ.\n\nBên trong, mọi thứ yên lặng. Không trống rỗng. Yên lặng.\n\nQua cửa sổ bếp, khu vườn đã hoang dại: hoa hồng vượt qua hàng rào, bạc hà mọc trong kẽ lối đi, một cây lê nhiều năm không ai tỉa.\n\nCô đứng đó rất lâu. Đâu đó trong khu vườn ấy là lý do cô đã đến.",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "Nhân vật",
+     "text": "Mara: ba mươi mốt tuổi, người vẽ bản đồ, vẽ những nơi cô chưa từng đến.\nIlan: người hàng xóm tưới những cái cây không phải của mình.",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "Điều nhỏ",
+     "text": "- chiếc đồng hồ chỉ báo mùa\n- những lá thư mở sau mười năm\n- khu vườn trồng bằng bước chân",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "Thơ",
+  "images": {
+   "title": "Nghiên cứu màu",
+   "line": "Nắng ấm, buổi chiều chậm."
+  },
+  "lists": {
+   "title": "Đi chợ",
+   "items": [
+    "sữa",
+    "bánh mì",
+    "táo"
+   ],
+   "tasks": [
+    "gọi cho mẹ",
+    "tưới cây"
+   ]
+  },
+  "notes": [
+   "Thư",
+   "Công thức",
+   "Giấc mơ",
+   "Du lịch"
+  ],
+  "next": "Mọi tính năng sau này đều đã có sẵn.",
+  "sync": [
+   "Viết trên Mac,",
+   "đọc trên iPhone."
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "Chạm vào thư mục để thu gọn",
+     "Tạo thư mục mới bằng +"
+    ],
+    "themes": [
+     "Đổi giao diện ở …"
+    ],
+    "images": [
+     "Dán ảnh hoặc ảnh chụp màn hình",
+     "Ảnh vừa khít trang",
+     "Chạm để xem ảnh lớn"
+    ],
+    "notes": [
+     "Ghi chú bao nhiêu cũng được"
+    ],
+    "lists": [
+     "- danh sách, [] việc cần làm",
+     "Chạm vào ô là xong"
+    ],
+    "next": [
+     "Mọi tính năng mới đều có"
+    ],
+    "sync": [
+     "Ghi chú trên mọi thiết bị"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "Tạo thư mục mới bằng +",
+     "Chuột phải › Chuyển đến"
+    ],
+    "themes": [
+     "Đổi giao diện ở …"
+    ],
+    "images": [
+     "Dán ảnh hoặc ảnh chụp màn hình",
+     "Bấm để xem ảnh lớn"
+    ],
+    "notes": [
+     "Ghi chú bao nhiêu cũng được"
+    ],
+    "lists": [
+     "- danh sách, [] việc cần làm",
+     "Bấm vào ô là xong"
+    ],
+    "next": [
+     "Mọi tính năng mới đều có"
+    ],
+    "sync": [
+     "Ghi chú trên mọi thiết bị"
+    ]
+   }
+  }
+ },
+ "hi": {
+  "seed": {
+   "folders": [
+    "उपन्यास",
+    "विचार"
+   ],
+   "notes": [
+    {
+     "title": "सुबह के पन्ने",
+     "text": "अलार्म से पहले नींद खुल गई। रोशनी हल्की और धूसर थी, और एक पल के लिए करने को कुछ नहीं था।\n\nबगीचे में कॉफ़ी। पहले लिखो। सोचो बाद में।",
+     "folder": null,
+     "daysAgo": 0
+    },
+    {
+     "title": "ख़रीदारी",
+     "text": "- दूध\n- ब्रेड\n- सेब\n[x] माँ को फ़ोन\n[ ] बगीचे में पानी",
+     "folder": null,
+     "daysAgo": 1
+    },
+    {
+     "title": "पढ़ने की सूची",
+     "text": "- गोदान\n- मधुशाला\n- गुनाहों का देवता\n- वॉल्डेन",
+     "folder": null,
+     "daysAgo": 2
+    },
+    {
+     "title": "पहला अध्याय",
+     "text": "सड़क के आख़िर वाले घर का कोई नाम नहीं था, बस दो बार पुता हुआ एक नंबर।\n\nमारा को चाबी वहीं मिली जहाँ नानी ने बताया था: तीसरे पत्थर के नीचे, ठंडी और थोड़ी ज़ंग लगी, जैसे इंतज़ार कर रही हो।\n\nअंदर सब शांत था। ख़ाली नहीं। शांत।\n\nरसोई की खिड़की के बाहर बगीचा जंगल बन चुका था: बाड़ पर चढ़े गुलाब, रास्ते की दरारों में पुदीना, नाशपाती का एक पेड़ जिसकी बरसों से किसी ने छँटाई नहीं की थी।\n\nवह देर तक वहीं खड़ी रही। उसके आने की वजह उसी बगीचे में कहीं थी।",
+     "folder": 0,
+     "daysAgo": 1
+    },
+    {
+     "title": "किरदार",
+     "text": "मारा: इकतीस साल, नक्शानवीस, उन जगहों के नक्शे बनाती है जहाँ कभी नहीं गई।\nइलान: पड़ोसी, जो दूसरों के पौधों को पानी देता है।",
+     "folder": 0,
+     "daysAgo": 4
+    },
+    {
+     "title": "छोटी बातें",
+     "text": "- ऐसी घड़ी जो सिर्फ़ मौसम बताए\n- दस साल बाद खोलने वाली चिट्ठियाँ\n- चलते-चलते उगने वाला बगीचा",
+     "folder": 1,
+     "daysAgo": 3
+    }
+   ]
+  },
+  "folderName": "कविताएँ",
+  "images": {
+   "title": "रंगों का अभ्यास",
+   "line": "गुनगुनी धूप, धीमी दोपहर।"
+  },
+  "lists": {
+   "title": "ख़रीदारी",
+   "items": [
+    "दूध",
+    "ब्रेड",
+    "सेब"
+   ],
+   "tasks": [
+    "माँ को फ़ोन",
+    "पौधों में पानी"
+   ]
+  },
+  "notes": [
+   "चिट्ठियाँ",
+   "रेसिपी",
+   "सपने",
+   "सफ़र"
+  ],
+  "next": "आगे आने वाला हर फ़ीचर भी शामिल है।",
+  "sync": [
+   "Mac पर लिखा,",
+   "iPhone पर पढ़ा।"
+  ],
+  "captions": {
+   "ios": {
+    "folders": [
+     "फ़ोल्डर पर टैप करें, वह सिमट जाएगा",
+     "+ से नया फ़ोल्डर"
+    ],
+    "themes": [
+     "… से थीम बदलें"
+    ],
+    "images": [
+     "फ़ोटो या स्क्रीनशॉट पेस्ट करें",
+     "पेज की चौड़ाई में फ़िट",
+     "बड़ा देखने के लिए टैप करें"
+    ],
+    "notes": [
+     "जितने चाहें उतने नोट"
+    ],
+    "lists": [
+     "- से सूची, [] से काम",
+     "बॉक्स पर टैप करें, हो गया"
+    ],
+    "next": [
+     "हर नया फ़ीचर शामिल"
+    ],
+    "sync": [
+     "आपके नोट हर डिवाइस पर"
+    ]
+   },
+   "mac": {
+    "folders": [
+     "+ से नया फ़ोल्डर",
+     "राइट-क्लिक › यहाँ ले जाएँ"
+    ],
+    "themes": [
+     "… से थीम बदलें"
+    ],
+    "images": [
+     "फ़ोटो या स्क्रीनशॉट पेस्ट करें",
+     "बड़ा देखने के लिए क्लिक करें"
+    ],
+    "notes": [
+     "जितने चाहें उतने नोट"
+    ],
+    "lists": [
+     "- से सूची, [] से काम",
+     "बॉक्स पर क्लिक करें, हो गया"
+    ],
+    "next": [
+     "हर नया फ़ीचर शामिल"
+    ],
+    "sync": [
+     "आपके नोट हर डिवाइस पर"
+    ]
+   }
+  }
+ }
+}

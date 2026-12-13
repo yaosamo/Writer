@@ -29,7 +29,15 @@ private enum ProFeature: String, CaseIterable {
         }
     }
 
-    var clip: String { "Pro-\(rawValue)" }
+    // The clip recorded in the app's language (ProClips/<language>), else the English one
+    var clip: URL? {
+        let name = "Pro-\(rawValue)"
+        if let language = Bundle.main.preferredLocalizations.first,
+           let url = Bundle.main.url(forResource: name, withExtension: "mp4", subdirectory: "ProClips/\(language)") {
+            return url
+        }
+        return Bundle.main.url(forResource: name, withExtension: "mp4")
+    }
 
     var next: ProFeature {
         let all = Self.allCases
@@ -38,15 +46,15 @@ private enum ProFeature: String, CaseIterable {
 
     // How long the item stays selected: its clip, played once
     func duration() async -> Double {
-        guard let url = Bundle.main.url(forResource: clip, withExtension: "mp4"),
+        guard let url = clip,
               let time = try? await AVURLAsset(url: url).load(.duration) else { return 6 }
         return max(3, time.seconds)
     }
 
-    // What the clip shows, timed to it: seconds from the start, then the line.
-    // Drawn over the video instead of burned in, so it can be translated.
+    #if os(macOS)
+    // Mac clips: what the clip shows, timed to it, drawn over the video so it can be translated.
+    // (iPhone and iPad clips are recorded per language with their captions; see AppStore/paywall-clips.)
     var captions: [(at: Double, text: String)] {
-        #if os(macOS)
         switch self {
         case .folders: [(0.15, String(localized: "New Folder from +", comment: "Paywall clip caption: the + button makes a folder")),
                         (4.6, String(localized: "Right-click a note › Move to", comment: "Paywall clip caption (Mac); 'Move to' is the menu item"))]
@@ -59,37 +67,19 @@ private enum ProFeature: String, CaseIterable {
         case .sync: [(0.5, String(localized: "Your notes on every device", comment: "Paywall clip caption"))]
         case .next: [(2.6, String(localized: "Every new feature is included", comment: "Paywall clip caption"))]
         }
-        #else
-        switch self {
-        case .folders: [(0.3, String(localized: "Tap a folder to fold it", comment: "Paywall clip caption (iPhone, iPad)")),
-                        (4.8, String(localized: "New Folder from +", comment: "Paywall clip caption: the + button makes a folder"))]
-        case .themes: [(0.3, String(localized: "Pick a theme from …", comment: "Paywall clip caption; … is the More button"))]
-        case .images: [(0.4, String(localized: "Paste a photo or a screenshot", comment: "Paywall clip caption")),
-                       (5.5, String(localized: "It fits the page", comment: "Paywall clip caption: a pasted image fits the page width")),
-                       (10.4, String(localized: "Tap to see it full size", comment: "Paywall clip caption (iPhone, iPad): tap an image in a note"))]
-        case .notes: [(0.4, String(localized: "As many notes as you like", comment: "Paywall clip caption"))]
-        case .lists: [(0.5, String(localized: "Type - for a list, [] for a task", comment: "Paywall clip caption: typing - starts a list, [] a task; keep - and [] as is")),
-                      (5.3, String(localized: "Tap a box to tick it off", comment: "Paywall clip caption (iPhone, iPad): tap a task's box"))]
-        case .sync: [(0.5, String(localized: "Your notes on every device", comment: "Paywall clip caption"))]
-        case .next: [(2.1, String(localized: "Every new feature is included", comment: "Paywall clip caption"))]
-        }
-        #endif
     }
+    #endif
 }
 
+#if os(macOS)
 // The playing clip's caption: a pill near the bottom that steps through its lines
 private struct ClipCaption: View {
     let feature: ProFeature
     @State private var text: String?
 
     // Sized to the clip, as the captions used to be in the recordings
-    #if os(macOS)
     private let fontRatio: CGFloat = 0.032
     private let bottomRatio: CGFloat = 0.06
-    #else
-    private let fontRatio: CGFloat = 0.042
-    private let bottomRatio: CGFloat = 0.078
-    #endif
 
     var body: some View {
         GeometryReader { geo in
@@ -128,6 +118,7 @@ private struct ClipCaption: View {
         }
     }
 }
+#endif
 
 private enum Plan { case lifetime, yearly }
 
@@ -230,10 +221,12 @@ struct PaywallView: View {
     }
 
     private func clip(cornerRadius: CGFloat) -> some View {
-        LoopingVideo(resource: feature.clip)
+        LoopingVideo(url: feature.clip)
             .id(feature)
             .background(Color.black)
+            #if os(macOS)
             .overlay { ClipCaption(feature: feature).id(feature) }
+            #endif
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .accessibilityHidden(true)
     }

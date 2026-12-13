@@ -43,6 +43,19 @@ enum DemoContent {
             return folder
         }
 
+        // -demoSeed <path to JSON>: the library in another language, for the paywall clips
+        // (see AppStore/paywall-clips). Same shape as below: folders, then notes.
+        if let path = UserDefaults.standard.string(forKey: "demoSeed"),
+           let data = FileManager.default.contents(atPath: path),
+           let seed = try? JSONDecoder().decode(Seed.self, from: data) {
+            let folders = seed.folders.enumerated().map { folder($1, Int16($0)) }
+            for item in seed.notes {
+                note(item.title, item.text, daysAgo: item.daysAgo, folder: item.folder.map { folders[$0] })
+            }
+            context.saveIfNeeded()
+            return
+        }
+
         note("Morning pages", """
         Woke before the alarm. The light was soft and grey, and for a moment there was nothing to do.
 
@@ -87,6 +100,17 @@ enum DemoContent {
         """, daysAgo: 3, folder: ideas)
 
         context.saveIfNeeded()
+    }
+
+    private struct Seed: Decodable {
+        struct Note: Decodable {
+            let title: String
+            let text: String
+            let folder: Int?
+            let daysAgo: Double
+        }
+        let folders: [String]
+        let notes: [Note]
     }
 
     #if os(macOS)

@@ -51,69 +51,9 @@ final class DemoRecording: XCTestCase {
         app.buttons["Back"].tap(); pause(1.5)
     }
 
-    func testFolders() {
-        launch()
-        app.staticTexts["Novel"].tap(); pause(1.2)
-        app.staticTexts["Novel"].tap(); pause(1.0)
-        app.buttons["New"].tap(); pause(0.6)
-        app.buttons["New Folder"].tap(); pause(0.8)
-        let name = app.textFields["Folder name"]
-        name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12))
-        type("Poems", into: name); name.typeText("\n"); pause(1.2)
-        app.buttons["Chapter one"].firstMatch.tap(); pause(3)
-        app.buttons["Back"].tap(); pause(1)
-    }
 
-    func testThemes() {
-        launch(theme: nil)
-        for theme in ["Dark", "Dark Sepia", "Midnight", "Light", "Dark"] {
-            app.buttons["More"].tap(); pause(0.5)
-            app.buttons["Theme"].tap(); pause(0.5)
-            app.buttons[theme].tap(); pause(1.8)
-        }
-    }
 
-    func testLists() {
-        launch()
-        app.buttons["New"].tap(); pause(0.6)
-        app.buttons["New Note"].tap(); pause(0.8)
-        app.buttons["Untitled"].firstMatch.tap(); pause(0.8)
-        let editor = app.textViews.firstMatch
-        editor.tap(); pause(0.4)
-        type("Groceries\n- milk\nbread\napples\n\n", into: editor)
-        type("[] call mom\nwater the plants", into: editor)
-        pause(0.8)
-        app.buttons["Hide keyboard"].tap(); pause(0.8)
-        // tick the first task
-        let frame = editor.frame
-        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.minX + 18, dy: frame.minY + 128)).tap()
-        pause(2.5)
-    }
 
-    func testImages() {
-        launch()
-        app.buttons["New"].tap(); pause(0.6)
-        app.buttons["New Note"].tap(); pause(0.8)
-        app.buttons["Untitled"].firstMatch.tap(); pause(0.8)
-        let editor = app.textViews.firstMatch
-        editor.tap(); pause(0.4)
-        type("Colour study\n", into: editor)
-        if let path = ProcessInfo.processInfo.environment["DEMO_IMAGE"], let image = UIImage(contentsOfFile: path) {
-            UIPasteboard.general.image = image
-        }
-        // Paste from the edit menu, as a person would (⌘V needs a hardware keyboard)
-        editor.press(forDuration: 0.8); pause(0.6)
-        let paste = app.menuItems["Paste"].firstMatch
-        if paste.waitForExistence(timeout: 2) { paste.tap() } else { app.buttons["Paste"].firstMatch.tap() }
-        pause(2.0)
-        type("Warm light, slow afternoon.", into: editor)
-        pause(0.8)
-        app.buttons["Hide keyboard"].tap(); pause(0.8)
-        let frame = editor.frame
-        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.midX, dy: frame.minY + 130)).tap()
-        pause(2.5)
-        app.images["Image"].tap(); pause(1.2)
-    }
 
     func testMoveToFolder() {
         launch()
@@ -132,45 +72,210 @@ final class DemoRecording: XCTestCase {
         app.buttons["New Folder · Pro"].tap(); pause(4)
     }
 
-    // Paywall: one note after another, the list keeps growing
-    func testNotes() {
-        launch()
-        for title in ["Letters", "Recipes", "Dreams", "Travel"] {
-            app.buttons["New"].tap(); pause(0.5)
-            app.buttons["New Note"].tap(); pause(0.6)
-            app.buttons["Untitled"].firstMatch.tap(); pause(0.6)
-            let editor = app.textViews.firstMatch
-            editor.tap(); pause(0.3)
-            type(title, into: editor); pause(0.4)
-            app.buttons["Hide keyboard"].tap(); pause(0.4)
-            app.buttons["Back"].tap(); pause(0.9)
-        }
-        pause(1.5)
+
+
+
+    // MARK: Paywall clips, one per Pro feature, in every language
+    //
+    // AppStore/paywall-clips/record.sh runs these while recording the simulator. Each language
+    // has its own notes, words and captions in scripts.json (written for the action, not
+    // translated). Labels are looked up in the app's string catalog, so the same taps work in
+    // every language. Times are logged to DEMO_MARKS: begin, a caption, end.
+
+    private var lang: String { ProcessInfo.processInfo.environment["DEMO_LANG"] ?? "en" }
+
+    private lazy var script: [String: Any] = {
+        let path = ProcessInfo.processInfo.environment["DEMO_SCRIPT"] ?? ""
+        let all = (try? JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: path)))) as? [String: Any]
+        return all?[lang] as? [String: Any] ?? [:]
+    }()
+
+    private lazy var catalog: [String: Any] = {
+        let path = ProcessInfo.processInfo.environment["DEMO_CATALOG"] ?? ""
+        let all = (try? JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: path)))) as? [String: Any]
+        return all?["strings"] as? [String: Any] ?? [:]
+    }()
+
+    // The app's label in the recording's language
+    private func L(_ key: String) -> String {
+        let entry = catalog[key] as? [String: Any]
+        let unit = ((entry?["localizations"] as? [String: Any])?[lang] as? [String: Any])?["stringUnit"] as? [String: Any]
+        return unit?["value"] as? String ?? key
     }
 
-    // Paywall: the same words as the Mac clip, shown side by side with it
-    func testSync() {
-        launch()
-        app.buttons["New"].tap(); pause(0.6)
-        app.buttons["New Note"].tap(); pause(0.8)
-        app.buttons["Untitled"].firstMatch.tap(); pause(0.8)
+    private func text(_ path: String...) -> String {
+        var value: Any? = script
+        for key in path { value = (value as? [String: Any])?[key] }
+        return value as? String ?? ""
+    }
+
+    private func list(_ path: String...) -> [String] {
+        var value: Any? = script
+        for key in path { value = (value as? [String: Any])?[key] }
+        return value as? [String] ?? []
+    }
+
+    private var seedTitles: [String] { ((script["seed"] as? [String: Any])?["notes"] as? [[String: Any]])?.compactMap { $0["title"] as? String } ?? [] }
+    private var seedFolders: [String] { list("seed", "folders") }
+
+    private func mark(_ event: String) {
+        guard let path = ProcessInfo.processInfo.environment["DEMO_MARKS"] else { return }
+        let line = String(format: "%.3f %@\n", Date().timeIntervalSince1970, event)
+        if let handle = FileHandle(forWritingAtPath: path) {
+            handle.seekToEndOfFile(); handle.write(Data(line.utf8)); handle.closeFile()
+        } else {
+            try? line.write(toFile: path, atomically: true, encoding: .utf8)
+        }
+    }
+
+    private func caption(_ index: Int) { mark("caption \(index)") }
+
+    private func launchClip(theme: String? = "dark") {
+        app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(\(lang))", "-demoContent", "YES", "-debugProUnlocked", "YES"]
+        if let seed = ProcessInfo.processInfo.environment["DEMO_SEED"] { app.launchArguments += ["-demoSeed", seed] }
+        if let theme { app.launchArguments += ["-theme", theme] }
+        app.launch()
+        mark("launched")
+        pause(1.5)
+        mark("begin")
+    }
+
+    // Words appear a few at a time; scripts without spaces go in short runs
+    private func write(_ text: String, into element: XCUIElement) {
+        for line in text.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
+            if line.offset > 0 { element.typeText("\n") }
+            let words = line.element.split(separator: " ", omittingEmptySubsequences: false)
+            for (i, word) in words.enumerated() {
+                let tail = i < words.count - 1 ? " " : ""
+                if word.count > 6 && words.count < 3 {
+                    var chars = Array(word)
+                    while !chars.isEmpty { element.typeText(String(chars.prefix(2))); chars.removeFirst(min(2, chars.count)) }
+                    element.typeText(tail)
+                } else {
+                    element.typeText(String(word) + tail)
+                }
+            }
+        }
+    }
+
+    private func newNote() -> XCUIElement {
+        app.buttons[L("New")].tap(); pause(0.6)
+        app.buttons[L("New Note")].tap(); pause(0.8)
+        app.buttons[L("Untitled")].firstMatch.tap(); pause(0.8)
         let editor = app.textViews.firstMatch
         editor.tap(); pause(0.4)
-        type("Written on the Mac\nread on the iPhone.", into: editor)
+        return editor
+    }
+
+    func testFolders() {
+        launchClip()
+        let folder = seedFolders.first ?? "Novel"
+        caption(0)
+        app.staticTexts[folder].tap(); pause(1.2)
+        app.staticTexts[folder].tap(); pause(1.0)
+        caption(1)
+        app.buttons[L("New")].tap(); pause(0.6)
+        app.buttons[L("New Folder")].tap(); pause(0.8)
+        let name = app.textFields[L("Folder name")]
+        name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 20))
+        write(text("folderName"), into: name); name.typeText("\n"); pause(1.2)
+        app.buttons[seedTitles.count > 3 ? seedTitles[3] : "Chapter one"].firstMatch.tap(); pause(3)
+        app.buttons[L("Back")].tap(); pause(1)
+        mark("end")
+    }
+
+    func testThemes() {
+        launchClip(theme: nil)
+        caption(0)
+        for theme in ["Dark", "Dark Sepia", "Midnight", "Light", "Dark"] {
+            app.buttons[L("More")].tap(); pause(0.5)
+            app.buttons[L("Theme")].tap(); pause(0.5)
+            app.buttons[L(theme)].tap(); pause(1.8)
+        }
+        mark("end")
+    }
+
+    func testLists() {
+        launchClip()
+        caption(0)
+        let editor = newNote()
+        let items = list("lists", "items"), tasks = list("lists", "tasks")
+        write(text("lists", "title") + "\n- " + items.joined(separator: "\n") + "\n\n", into: editor)
+        write("[] " + tasks.joined(separator: "\n"), into: editor)
         pause(0.8)
-        app.buttons["Hide keyboard"].firstMatch.tap(); pause(2.5)
+        app.buttons[L("Hide keyboard")].tap(); pause(0.8)
+        caption(1); pause(0.6)
+        // tick the first task; line heights differ by script, so check it took and nudge if not
+        let frame = editor.frame
+        for dy in [128.0, 136, 120, 144, 112] {
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.minX + 18, dy: frame.minY + dy)).tap()
+            pause(0.4)
+            if (editor.value as? String ?? "").contains("[x]") { break }
+        }
+        pause(2.1)
+        mark("end")
+    }
+
+    func testImages() {
+        launchClip()
+        caption(0)
+        let editor = newNote()
+        write(text("images", "title") + "\n", into: editor)
+        if let path = ProcessInfo.processInfo.environment["DEMO_IMAGE"], let image = UIImage(contentsOfFile: path) {
+            UIPasteboard.general.image = image
+        }
+        // Paste from the edit menu, as a person would (⌘V needs a hardware keyboard)
+        editor.press(forDuration: 0.8); pause(0.6)
+        app.menuItems.firstMatch.tap()
+        pause(1.0)
+        caption(1); pause(1.0)
+        write(text("images", "line"), into: editor)
+        pause(0.8)
+        app.buttons[L("Hide keyboard")].tap(); pause(0.6)
+        caption(2); pause(1.0)
+        let frame = editor.frame
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.midX, dy: frame.minY + 130)).tap()
+        pause(2.0)
+        app.images[L("Image")].tap(); pause(1.5)
+        mark("end")
+    }
+
+    func testNotes() {
+        launchClip()
+        caption(0)
+        for title in list("notes").prefix(3) {
+            app.buttons[L("New")].tap(); pause(0.4)
+            app.buttons[L("New Note")].tap(); pause(0.5)
+            app.buttons[L("Untitled")].firstMatch.tap(); pause(0.5)
+            let editor = app.textViews.firstMatch
+            editor.tap(); pause(0.2)
+            write(title, into: editor); pause(0.3)
+            app.buttons[L("Back")].tap(); pause(0.7)
+        }
+        pause(1.2)
+        mark("end")
+    }
+
+    // The iPhone half of the sync clip; the Mac half is recorded on the Mac
+    func testSync() {
+        launchClip()
+        caption(0)
+        let editor = newNote()
+        write(list("sync").joined(separator: "\n"), into: editor)
+        pause(0.8)
+        app.buttons[L("Hide keyboard")].firstMatch.tap(); pause(2.5)
+        mark("end")
     }
 
     func testNext() {
-        launch()
-        app.buttons["New"].tap(); pause(0.6)
-        app.buttons["New Note"].tap(); pause(0.8)
-        app.buttons["Untitled"].firstMatch.tap(); pause(0.8)
-        let editor = app.textViews.firstMatch
-        editor.tap(); pause(0.4)
-        type("Whatever comes next is included.", into: editor)
+        launchClip()
+        let editor = newNote()
+        write(text("next"), into: editor)
+        caption(0)
         pause(0.6)
-        app.buttons["Hide keyboard"].tap(); pause(3)
+        app.buttons[L("Hide keyboard")].tap(); pause(3)
+        mark("end")
     }
 
     // App Store screenshots: saved as PNGs to SCREENSHOT_DIR (run on an iPhone 16 Pro Max for 1320x2868)

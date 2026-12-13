@@ -9,10 +9,10 @@ import SwiftUI
 import AVFoundation
 
 struct LoopingVideo: View {
-    let resource: String
+    let url: URL?
 
     var body: some View {
-        if let url = Bundle.main.url(forResource: resource, withExtension: "mp4") {
+        if let url {
             PlayerLayerView(url: url)
         } else {
             Color.clear
